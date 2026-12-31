@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "wiki", "runtimeExecutable": "npm", "runtimeArgs": ["run", "docs:dev", "--", "--port", "5179"], "port": 5179 }
+  ]
+}
