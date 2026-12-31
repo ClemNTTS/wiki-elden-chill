@@ -1,440 +1,534 @@
+---
+pageClass: page-large
+---
+
 # Équipement et panoplies
 
-> Généré depuis le code local : **170 objets**, **36 panoplies**.
+<!-- Page générée par `npm run sync` : corrigez la donnée dans le jeu, pas ici. -->
 
-Le build tient dans trois emplacements : une arme, une armure et un accessoire. Les doublons améliorent l'objet. La rareté sert de signal visuel et de pondération de butin ; les synergies restent la vraie source de puissance.
+> **170 objets** — 56 armes, 50 armures, 64 accessoires — et **36 panoplies**.
 
-## Direction visuelle actuelle
+Le build tient dans trois emplacements : une arme, une armure et un accessoire. Les doublons améliorent l’objet. La rareté pondère le butin et colore le cadre ; les synergies restent la vraie source de puissance.
 
-Les icônes viennent des atlas 16×16 du jeu. Les armes changent de métal avec leur niveau ; cadres et halos reprennent la rareté sans altérer la cellule.
+<span class="chip rar-commun">Commun</span> <span class="chip rar-rare">Rare</span> <span class="chip rar-legendaire">Légendaire</span> <span class="chip rar-relique">Relique</span>
 
-<div class="atlas-grid"><img src="/game/weapons.png" alt="Atlas des armes"><img src="/game/armours.png" alt="Atlas des armures"><img src="/game/accessories.png" alt="Atlas des accessoires"></div>
+Le métal d’une arme suit son niveau : l’amélioration se lit sur l’icône, sans texte.
+
+<div class="bande-icones"><figure><img class="gi gi-item" src="/game/items/iron_sword.png" alt="Épée en Fer, niveau 1" title="Épée en Fer, niveau 1" loading="lazy"><figcaption>Niv. 1+</figcaption></figure><figure><img class="gi gi-item" src="/game/items/iron_sword-niv3.png" alt="Épée en Fer, niveau 3" title="Épée en Fer, niveau 3" loading="lazy"><figcaption>Niv. 3+</figcaption></figure><figure><img class="gi gi-item" src="/game/items/iron_sword-niv6.png" alt="Épée en Fer, niveau 6" title="Épée en Fer, niveau 6" loading="lazy"><figcaption>Niv. 6+</figcaption></figure><figure><img class="gi gi-item" src="/game/items/iron_sword-niv9.png" alt="Épée en Fer, niveau 9" title="Épée en Fer, niveau 9" loading="lazy"><figcaption>Niv. 9+</figcaption></figure></div>
+
+::: tip Objets à condition
+Certains objets **requièrent** une statistique investie. Sous le seuil, le jeu refuse de les équiper ; un objet déjà porté dont la condition tombe est ignoré en combat, effets à l’impact compris.
+:::
+
+## Armes
+
+| | Objet | Effet | Obtention |
+| :---: | --- | --- | --- |
+| <span class="cadre rar-commun"><img class="gi gi-item" src="/game/items/astronomer_staff.png" alt="Bâton de l'Astronome" title="Bâton de l'Astronome" loading="lazy"></span> | **Bâton de l'Astronome**<br><span class="chip rar-commun">Commun</span> | Convertit 20% de l'Intelligence en Force et en Dégâts de zone bonus. (+2% par Niv). +4 Intelligence (+1 / Niv) | Mage Noble (75 %) |
+| <span class="cadre rar-commun"><img class="gi gi-item" src="/game/items/bloodhound_fang.png" alt="Croc de Limier" title="Croc de Limier" loading="lazy"></span> | **Croc de Limier**<br><span class="chip rar-commun">Commun</span> | +5 Dextérité (+1 / Niv). Convertit 24% (+1% / Niveau) de la Dextérité de base en force bonus. 40% chance d'appliquer 3 saignements | Boss · Nécrolimbe Est (40 %)<br>Sanglier Runique (45 %) |
+| <span class="cadre rar-commun"><img class="gi gi-item" src="/game/items/keen_dagger.png" alt="Dague Affûtée" title="Dague Affûtée" loading="lazy"></span> | **Dague Affûtée**<br><span class="chip rar-commun">Commun</span> | +7 de Force. Dextérité +15%. Convertit 28% (+1% / Niv) de la Dex de base en Force. +10% Chance de Critique (+2% / Niv). | Homme-Bête de Farum Azula (95 %) |
+| <span class="cadre rar-commun"><img class="gi gi-item" src="/game/items/iron_sword.png" alt="Épée en Fer" title="Épée en Fer" loading="lazy"></span> | **Épée en Fer**<br><span class="chip rar-commun">Commun</span> | +8 Force (+ 0.5 / Niv) | Boss · Nécrolimbe Ouest (20 %)<br>Homme-Bête de Farum Azula (95 %) |
+| <span class="cadre rar-commun"><img class="gi gi-item" src="/game/items/kama.png" alt="Faucille" title="Faucille" loading="lazy"></span> | **Faucille**<br><span class="chip rar-commun">Commun</span> | Une lame rapide. Ajoute 30% (+2%/Niv) de votre Intelligence à votre Force. Inflige 2 Poison (1% PV Max + 50% Int). +5 d'Intelligence | Boss · Nécrolimbe Ouest (30 %)<br>Boss · Nécrolimbe Est (40 %)<br>Troll des Collines (45 %) |
+| <span class="cadre rar-commun"><img class="gi gi-item" src="/game/items/heavy_club.png" alt="Gourdin Lourd" title="Gourdin Lourd" loading="lazy"></span> | **Gourdin Lourd**<br><span class="chip rar-commun">Commun</span> | +7 de Force. Transforme 42% de votre vigueur de base en Force (+1% / Niv). Réduit la Dextérité de 10%. | Homme-Bête de Farum Azula (95 %) |
+| <span class="cadre rar-commun"><img class="gi gi-item" src="/game/items/knight_greatsword.png" alt="Grande Épée de Chevalier" title="Grande Épée de Chevalier" loading="lazy"></span> | **Grande Épée de Chevalier**<br><span class="chip rar-commun">Commun</span> | +5 Force, -10% Vigueur, +15% Force (+1.5% Force/ Niv) | Boss · Valorage (20 %)<br>Chasseur de Clochettes (95 %) |
+| <span class="cadre rar-commun"><img class="gi gi-item" src="/game/items/fists.png" alt="Poings" title="Poings" loading="lazy"></span> | **Poings**<br><span class="chip rar-commun">Commun</span> | +5 Force | — |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/academy_glintstone_staff.png" alt="Bâton d'Éclat de l'Académie" title="Bâton d'Éclat de l'Académie" loading="lazy"></span> | **Bâton d'Éclat de l'Académie**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#maitrise-de-l-academie">Maîtrise de l'Académie</a> | Intelligence +15%. Vos sorts ignorent 20% de l'armure (+1% / Niv). Ajoute 20% de l'Int à la Force. (+1% / Niv) | Boss · Académie de Raya Lucaria (30 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/queen_staff.png" alt="Bâton de la Reine" title="Bâton de la Reine" loading="lazy"></span> | **Bâton de la Reine**<br><span class="chip rar-rare">Rare</span> | Vous convertissez 50% (+2% par Niveau) de votre intelligence par Niveau en force. +10% d'intelligence | Reine Demi-Humaine (75 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/carian_glintstone_staff.png" alt="Bâton de Pierre d'Éclat Carien" title="Bâton de Pierre d'Éclat Carien" loading="lazy"></span> | **Bâton de Pierre d'Éclat Carien**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#panoplie-du-chevalier-carien">Panoplie du Chevalier Carien</a> | Int +15%. +60% de votre intelligence en force. Vous drainez la vie des ennemis. Vous soigne de 10% de votre Intelligence totale à chaque coup (+3% / Niv), 45 PV au maximum par coup. | Boss · Liurnia des Lacs (Sud) (20 %)<br>Homard Géant (62 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/writ_of_ruin.png" alt="Bref de Ruine" title="Bref de Ruine" loading="lazy"></span> | **Bref de Ruine**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#charge-de-l-archiviste">Charge de l'Archiviste</a> | Exclusif aux contrats. Intelligence +20%. Sentence : chaque coup a 43% de chance d'appliquer 3 cumuls de Fléau mortel. | Contrat de zone |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/carian_crusher.png" alt="Broyeur Carien" title="Broyeur Carien" loading="lazy"></span> | **Broyeur Carien**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#panoplie-du-rempart-de-cristal">Panoplie du Rempart de Cristal</a> | Force +15%. Ignore 20% de l'armure ennemie. (+1% / Niv) | Boss · Académie de Raya Lucaria (30 %)<br>Boss · Liurnia des Lacs (Est) (50 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/marionette_scimitar.png" alt="Cimeterre de Marionnette" title="Cimeterre de Marionnette" loading="lazy"></span> | **Cimeterre de Marionnette**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#tenue-du-marionnettiste">Tenue du Marionnettiste</a> | Dextérité +10%. Vous convertissez 38% de votre Dextérité de base en Force. Chaque coup a 25% de chance de déclencher une attaque supplémentaire immédiate. (+1% / Niv) | Boss · Sud de Caélid (40 %)<br>Marionnettiste Putréfié (55 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/verdict_fang.png" alt="Croc du Verdict" title="Croc du Verdict" loading="lazy"></span> | **Croc du Verdict**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#sentence-executoire">Sentence Exécutoire</a> | Exclusif aux contrats. Force +10%. Chaque coup applique 2 Saignements et a 38% de chance d'ajouter la Putréfaction. | Contrat de zone |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/warrior_jar_shard.png" alt="Éclat de jarre guerrière" title="Éclat de jarre guerrière" loading="lazy"></span> | **Éclat de jarre guerrière**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#attirail-de-jarburg">Attirail de Jarburg</a> | +29% de Force de base (+3% / Niv). Se brise à l'impact : dégâts élevés, mais votre armure est réduite de 15%. | Boss · Jarburg (34 %)<br>Éclat d'Alexander (45 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/burn_sword.png" alt="Épée Brûlante" title="Épée Brûlante" loading="lazy"></span> | **Épée Brûlante**<br><span class="chip rar-rare">Rare</span> | +3,5% de Force et +2% d'Armure par niveau, des le niveau 1. 30% de chance d'infliger 3 Brûlure. | Boss · Lac de Nécrolimbe (50 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/zamor_curved_sword.png" alt="Épée Courbe de Zamor" title="Épée Courbe de Zamor" loading="lazy"></span> | **Épée Courbe de Zamor**<br><span class="chip rar-rare">Rare</span><br><span class="requis">Requiert <span class="statut"><img class="gi gi-inline" src="/game/stats/strength.png" alt="" loading="lazy">15 Force</span> <span class="statut"><img class="gi gi-inline" src="/game/stats/dexterity.png" alt="" loading="lazy">18 Dextérité</span></span> | Requiert 15 de Force et 18 de Dextérité investies. +1% de Force et +2% de Dextérité par niveau, des le niveau 1. Convertit 2,5% par niveau de votre Dextérité investie en Force. 25% de chance d'infliger 3 Gelure. | Boss · Péninsule larmoyante (50 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/starscourge_greatsword.png" alt="Espadon du Fléau des Astres" title="Espadon du Fléau des Astres" loading="lazy"></span> | **Espadon du Fléau des Astres**<br><span class="chip rar-rare">Rare</span> | Force +25%. La gravité renforce vos coups : ajoute 50% de votre Armure totale à votre Force. (+5% / Niv) | Boss · Château du Lion Rouge (50 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/celebrant_sickle.png" alt="Faucille du célébrant" title="Faucille du célébrant" loading="lazy"></span> | **Faucille du célébrant**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#atours-du-festival">Atours du Festival</a> | Chaque victime alimente la fête. +27% de Force de base (+3% / Niv), +11% de Dextérité de base (+1,5% / Niv). 22% de chance d'infliger 2 Folie (+2% / Niv) ; la Folie explose au huitième cumul. | Boss · Village de Dominula (24 %)<br>Danseuse du mat (34 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/carrion_scythe.png" alt="Faux du Charognard" title="Faux du Charognard" loading="lazy"></span> | **Faux du Charognard**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#charognard-toxique">Charognard toxique</a> | Intelligence +18% (+1% / Niv). 45% de chance d'infliger 3 Poison (+2% / Niv). Chaque tic de Poison inflige laisse un cumul de Toxine, qui explose au seuil. | Boss · Marais de la Charogne (28 %)<br>Matriarche de la peste (50 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/marsh_great_hammer.png" alt="Grand Marteau des Marais" title="Grand Marteau des Marais" loading="lazy"></span> | **Grand Marteau des Marais**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#panoplie-du-gardien-des-marais">Panoplie du Gardien des Marais</a> | Vigueur +15%. Ajoute 20% de votre Vigueur à votre Force. (+2% / Niv). 8% de chance d'étourdissement | Vierge Ravisseuse (60 %)<br>Main de Doigts Géante (65 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/grafted_blade_greatsword.png" alt="Grande Épée Forgée" title="Grande Épée Forgée" loading="lazy"></span> | **Grande Épée Forgée**<br><span class="chip rar-rare">Rare</span><br><span class="requis">Requiert <span class="statut"><img class="gi gi-inline" src="/game/stats/strength.png" alt="" loading="lazy">30 Force</span> <span class="statut"><img class="gi gi-inline" src="/game/stats/dexterity.png" alt="" loading="lazy">10 Dextérité</span></span> | Requiert 30 de Force et 10 de Dextérité de base. +15% de Force (+2% / Niv). 15% de chance d'appliquer saignement (+1 stack / Niveau). Une vraie épée de guerrier sans servelle : perdez 5 d'intelligence et de vigueur | Boss · Château de Vent-Hurlant (60 %)<br>Tête de Citrouille Mineure (2 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/executioner_greataxe.png" alt="Grande Hache de Bourreau" title="Grande Hache de Bourreau" loading="lazy"></span> | **Grande Hache de Bourreau**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#tenue-du-bourreau">Tenue du Bourreau</a> | Force +20% (+2% / Niv). Vos critiques infligent 0.5x dégâts supplémentaires mais votre Armure baisse de 20. | Boss · Sud de Caélid (20 %)<br>Paladin Ailé (45 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/rotten_greataxe.png" alt="Grande Hache Putréfiée" title="Grande Hache Putréfiée" loading="lazy"></span> | **Grande Hache Putréfiée**<br><span class="chip rar-rare">Rare</span><br><span class="requis">Requiert <span class="statut"><img class="gi gi-inline" src="/game/stats/vigor.png" alt="" loading="lazy">30 Vigueur</span></span> | Requiert 30 de Vigueur.Force +15%. Ajoute 10% de votre Vigueur à votre Force. (+2% / Niveau). 20% de chance d'appliquer 2 putréfactions | Boss · Entrée de Caélid (15 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/ancient_bone_axe.png" alt="Hache d'Os des Anciens" title="Hache d'Os des Anciens" loading="lazy"></span> | **Hache d'Os des Anciens**<br><span class="chip rar-rare">Rare</span> | Force +20% (+2% / Niv). Poids Ancestral : Si votre Armure est &gt; à l'ennemi, les Critiques peuvent doubler la durée du STUN en cours. | Boss · Rivière Siofra (45 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/godrick_axe.png" alt="Hache de Godrick" title="Hache de Godrick" loading="lazy"></span> | **Hache de Godrick**<br><span class="chip rar-rare">Rare</span><br><span class="requis">Requiert <span class="statut"><img class="gi gi-inline" src="/game/stats/strength.png" alt="" loading="lazy">30 Force</span></span> | Requiert 30 de Force de base. Inflige d'énormes dégâts de zone (50% de la Force). +20% Force (+2% / Niv). | Boss · Château de Voile Orage (50 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/icerind_hatchet.png" alt="Hachette de Givre" title="Hachette de Givre" loading="lazy"></span> | **Hachette de Givre**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#panoplie-de-l-assassin-de-givre">Panoplie de l'Assassin de Givre</a> | Dextérité +15%. Vos attaques ignorent 10% de l'armure adverse (+1% / Niveau). Applique 2 Gelures (35% chance). | Boss · Liurnia des Lacs (Sud) (30 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/golden_tree_halberd.png" alt="Hallebarde de l'Arbre d'Or" title="Hallebarde de l'Arbre d'Or" loading="lazy"></span> | **Hallebarde de l'Arbre d'Or**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#armure-de-la-sentinelle-de-l-arbre">Armure de la Sentinelle de l'Arbre</a> | Vigueur +15%. Convertissez 15% (+2%/Niv) de votre Vigueur en Force. 40% de chance d'activer 'Épines' (15% dégâts renvoyés + 0.5x Vigueur) pendant 2 tours. | Boss · Plateau d'Altus (30 %)<br>Sentinelle de l'Arbre (Altus) (50 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/miser_blade.png" alt="Lame de l'Avare" title="Lame de l'Avare" loading="lazy"></span> | **Lame de l'Avare**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#bourse-de-l-avare">Bourse de l'Avare</a> | Exclusif aux contrats. Convertit vos runes portées en Force : +1 par tranche de 4 000 runes portées, jusqu'à 30 tranches (+120 Force max). | Contrat de zone |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/oath_blade.png" alt="Lame du Serment" title="Lame du Serment" loading="lazy"></span> | **Lame du Serment**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#serment-du-mandataire">Serment du Mandataire</a> | Exclusif aux contrats. Force +18%. Serment : tant qu'un contrat est en cours, Force +8% (commune), +18% (rare) ou +30% (légendaire). | Contrat de zone |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/rotbloom_blade.png" alt="Lame Rotfleur" title="Lame Rotfleur" loading="lazy"></span> | **Lame Rotfleur**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#fleur-de-putrefaction">Fleur de Putréfaction</a> | Force +12%, Dextérité +12% (+0,5% chacune / Niv). 35% de chance d'infliger 2 Putréfaction. +10% de dégâts contre une cible déjà affectée par Putréfaction, Poison ou Saignement. | Boss · Lac de la Putréfaction (34 %)<br>Revenant Putréchevalier (55 %)<br>Esprit Putride Ulcéré (45 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/twin_blade.png" alt="Lames Jumelles" title="Lames Jumelles" loading="lazy"></span> | **Lames Jumelles**<br><span class="chip rar-rare">Rare</span><br><span class="requis">Requiert <span class="statut"><img class="gi gi-inline" src="/game/stats/dexterity.png" alt="" loading="lazy">20 Dextérité</span> <span class="statut">0.1 critChance</span></span> | Requiert 20 de dextérité et 10% de chance de Crit de base pour être utilisé. Attaque 2 fois, 35% (+1% / Niveau) de chance d'appliquer 3 saignements. Vous gagnez 20% (+1% / Niv) de votre Dextérité de base en Force. | Boss · Entrée de Voile Orage (50 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/ainsel_shard_spear.png" alt="Lance d'Éclat d'Ainsel" title="Lance d'Éclat d'Ainsel" loading="lazy"></span> | **Lance d'Éclat d'Ainsel**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#parure-astrale-d-ainsel">Parure Astrale d'Ainsel</a> | Dex +12%, Int +12%. Convertit 26% (+2% / niv) de votre Dexterité de base en Force et applique 2 Gelures sur critique. | Boss · Rivière Ainsel (34 %)<br>Astre Déchu Juvénile (70 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/rootbound_maul.png" alt="Maillet Sépulcral" title="Maillet Sépulcral" loading="lazy"></span> | **Maillet Sépulcral**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#vestiges-des-profondeurs-racines">Vestiges des Profondeurs-Racines</a> | Force +18%. Convertit 18% (+2% / niv) de la Vigueur totale en Force. Si vous avez des Épines, gagne +10% dégâts. | Boss · Profondeurs de la Souche (34 %)<br>Vestige de Siluria (55 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/margit_hammer.png" alt="Marteau de Margit" title="Marteau de Margit" loading="lazy"></span> | **Marteau de Margit**<br><span class="chip rar-rare">Rare</span><br><span class="requis">Requiert <span class="statut"><img class="gi gi-inline" src="/game/stats/dexterity.png" alt="" loading="lazy">20 Dextérité</span></span> | Requiert 20 Dextérité de base pour être utilisé. Donne +20% de Force , Convertit +50% de la Dextérité de base en Dégats de zone. Convertit 15% (+2% / Niveau) de la Dextérité de base en Force. (+10% de chance d'étourdir l'ennemi pendant 2 tours.) | Boss · Valorage (2 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/vigil_greatshield.png" alt="Pavois de la Veille" title="Pavois de la Veille" loading="lazy"></span> | **Pavois de la Veille**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#veille-des-endeuilles">Veille des Endeuillés</a> | Exclusif aux contrats. +114 Armure. Convertit 28% de votre Armure en Force. | Contrat de zone |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/hunters_edge.png" alt="Tranchant du Traqueur" title="Tranchant du Traqueur" loading="lazy"></span> | **Tranchant du Traqueur**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#livree-du-chasseur-de-primes">Livrée du Chasseur de Primes</a> | Exclusif aux contrats. Dextérité +20%. Chance critique +17%. | Contrat de zone |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/gelmir_dragon_fang.png" alt="Crochet draconique de Gelmir" title="Crochet draconique de Gelmir" loading="lazy"></span> | **Crochet draconique de Gelmir**<br><span class="chip rar-legendaire">Légendaire</span><br><a class="set-lien" href="#vestiges-draconiques-de-gelmir">Vestiges draconiques de Gelmir</a> | +14% de Force de base (+1,5% / Niv). +8% d'Intelligence de base (+1% / Niv). 23% de chance d'infliger 2 Brûlure (+1% / Niv). | Boss · Mont Gelmir (22 %)<br>Inquisiteur du serpent (40 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/nokron_flame_dagger.png" alt="Dague Enflamée de Nokron" title="Dague Enflamée de Nokron" loading="lazy"></span> | **Dague Enflamée de Nokron**<br><span class="chip rar-legendaire">Légendaire</span> | Tier 5. Dextérité +20%. Convertit 55% (+2% / Niv) de votre Dextérité en Force. Dague Enflamée : Chaque coup a 30% (+2% / Niv) de chance d'infliger 2 Brûlures et 1 Saignement. | Boss · Nokron, Cité Éternelle (50 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/loretta_glintstone_sickle.png" alt="Faucille d'Éclat de Loretta" title="Faucille d'Éclat de Loretta" loading="lazy"></span> | **Faucille d'Éclat de Loretta**<br><span class="chip rar-legendaire">Légendaire</span> | Intelligence +15%. Convertit 70% de l'Int en Force. Fracassement : Vos attaques contre un ennemi déjà gelé ignorent 50% de son Armure. 40% de chance d'appliquer 2 Gelures. | Boss · Manoir de Caria (30 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/magma_whip.png" alt="Fouet de magma" title="Fouet de magma" loading="lazy"></span> | **Fouet de magma**<br><span class="chip rar-legendaire">Légendaire</span><br><a class="set-lien" href="#livree-du-manoir-du-volcan">Livrée du Manoir du Volcan</a> | Frappe le groupe entier. +33% de Force de base (+4% / Niv). Convertit 44% de votre Intelligence en Dégâts de zone (+4% / Niv). 27% de chance d'infliger 3 Brûlure (+2% / Niv). | Boss · Manoir du Volcan (22 %)<br>Vierge de Fer (30 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/briar_greatsword.png" alt="Grande épée de la Ronce" title="Grande épée de la Ronce" loading="lazy"></span> | **Grande épée de la Ronce**<br><span class="chip rar-legendaire">Légendaire</span><br><a class="set-lien" href="#panoplie-de-la-ronce">Panoplie de la Ronce</a> | Les barbes restent dans la plaie. +29% de Force de base (+3% / Niv), +9 Armure (+1 / Niv). 27% de chance d'infliger Épines pendant 3 tours (+2% / Niv). | Boss · Château Ombrage (22 %)<br>Rejeton de la Ronce (32 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/gargoyle_halberd.png" alt="Hallebarde de gargouille" title="Hallebarde de gargouille" loading="lazy"></span> | **Hallebarde de gargouille**<br><span class="chip rar-legendaire">Légendaire</span><br><a class="set-lien" href="#panoplie-de-la-tour-divine">Panoplie de la Tour Divine</a> | Longue portée. +30% de Force de base (+3% / Niv), +10 Pénétration fixe d'armure (+2 / Niv). | Boss · Tour Divine d'Altus (22 %)<br>Gargouille de la Tour (30 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/altus_exec_blade.png" alt="Lame de l'Exécuteur doré" title="Lame de l'Exécuteur doré" loading="lazy"></span> | **Lame de l'Exécuteur doré**<br><span class="chip rar-legendaire">Légendaire</span><br><a class="set-lien" href="#verdict-de-l-executeur-dore">Verdict de l'Exécuteur doré</a> | +18% de Force de base (+1,5% / Niv). Convertit 45% de vos chances de critique en dégâts critiques. Accentue les finishers. | Boss · Plateau d'Altus (18 %)<br>Chevalier du char d'Altus (45 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/giant_breaker_maul.png" alt="Marteau du briseur de géants" title="Marteau du briseur de géants" loading="lazy"></span> | **Marteau du briseur de géants**<br><span class="chip rar-legendaire">Légendaire</span><br><a class="set-lien" href="#panoplie-du-colosse-des-arenes">Panoplie du colosse des arènes</a> | +17% de Force de base (+2,5% / Niv). +15 Armure (+3 / Niv). Arme lourde : vous perdez une attaque par tour, sans jamais descendre sous une attaque. | Boss · Cimes des Géants (20 %)<br>Boss · Terre Interdite (16 %)<br>Colosse du blanc néant (42 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/zamor_ice_curved.png" alt="Sabre de glace de Zamor" title="Sabre de glace de Zamor" loading="lazy"></span> | **Sabre de glace de Zamor**<br><span class="chip rar-legendaire">Légendaire</span><br><a class="set-lien" href="#panoplie-de-zamor">Panoplie de Zamor</a> | +29% de Force de base (+3% / Niv), +9% de Dextérité de base (+1% / Niv). 32% de chance d'infliger 2 Gelure (+2% / Niv), qui se cumulent. | Boss · Catacombes des Géants (22 %)<br>Héros ancien de Zamor (32 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/bestial_sanction.png" alt="Sanction bestiale" title="Sanction bestiale" loading="lazy"></span> | **Sanction bestiale**<br><span class="chip rar-legendaire">Légendaire</span><br><a class="set-lien" href="#depouille-bestiale">Dépouille bestiale</a> | Griffe de pierre. +30% de Force de base (+3% / Niv), +24% de Dextérité de base (+3% / Niv). 30% de chance d'infliger 2 Saignement (+2% / Niv), qui se cumulent. | Boss · Sanctuaire Bestial (30 %)<br>Lame noire bestiale (40 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/azula_black_censer.png" alt="Encensoir noir d'Azula" title="Encensoir noir d'Azula" loading="lazy"></span> | **Encensoir noir d'Azula**<br><span class="chip rar-relique">Relique</span><br><a class="set-lien" href="#liturgie-du-revenant-noir">Liturgie du revenant noir</a> | +9% d'Intelligence de base (+1% / Niv). +3,5% Chance de Critique (+0,5% / Niv). 19% de chance d'infliger 2 Putréfaction (+1% / Niv). | Boss · Palais de Mohgwyn (20 %)<br>Boss · Farum Azula en Ruines (18 %)<br>Prêtre noir de Farum (38 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/godslayer_greatsword.png" alt="Grande épée tueuse de dieux" title="Grande épée tueuse de dieux" loading="lazy"></span> | **Grande épée tueuse de dieux**<br><span class="chip rar-relique">Relique</span><br><a class="set-lien" href="#heritage-du-blaspheme">Héritage du Blasphème</a> | Sa flamme noire s'accroche à la plaie. +33% de Force de base (+4% / Niv). 32% de chance d'infliger 4 Brûlure (+2% / Niv). | Boss · Antre de Rykard (20 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/ozz_grimoire.png" alt="Grimoire d'Ofnir" title="Grimoire d'Ofnir" loading="lazy"></span> | **Grimoire d'Ofnir**<br><span class="chip rar-relique">Relique</span><br><a class="set-lien" href="#parure-du-tout-savant">Parure du Tout-Savant</a> | Arme de savoir. +27% d'Intelligence de base (+3% / Niv), +14% de Force de base (+1,5% / Niv). Convertit 33% de votre Intelligence en Dégâts de zone (+3% / Niv). | Boss · Leyndell la Cendreuse (18 %)<br>Gideon Ofnir, le Tout-Savant (30 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/dragon_halberd_ancient.png" alt="Hallebarde draconique ancienne" title="Hallebarde draconique ancienne" loading="lazy"></span> | **Hallebarde draconique ancienne**<br><span class="chip rar-relique">Relique</span><br><a class="set-lien" href="#depouille-du-dragon-ancien">Dépouille du Dragon ancien</a> | Trop longue pour un humain. On s'y fait. +41% de Force de base (+4,5% / Niv), +12 Pénétration fixe d'armure (+2 / Niv). Convertit 15% de sa Force de base en Dégâts de zone : la foudre saute déjà à l'impact. | Boss · Enclos des Champions (20 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/eochaid_dancing_blade.png" alt="Lame dansante d'Eochaid" title="Lame dansante d'Eochaid" loading="lazy"></span> | **Lame dansante d'Eochaid**<br><span class="chip rar-relique">Relique</span><br><a class="set-lien" href="#tenue-de-la-nuit-eternelle">Tenue de la Nuit éternelle</a> | Elle frappe seule : +1 attaque par tour, garantie. +26% de Force de base (+3% / Niv), +12% de Dextérité de base (+2,5% / Niv). 15,5% de chance d'infliger 2 Sommeil (+1,5% / Niv). | Boss · Château Sol (20 %)<br>Spectre d'Eochaid (32 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/blade_of_destined_death.png" alt="Lame de la Mort destinée" title="Lame de la Mort destinée" loading="lazy"></span> | **Lame de la Mort destinée**<br><span class="chip rar-relique">Relique</span><br><a class="set-lien" href="#attirail-de-la-mort-destinee">Attirail de la Mort destinée</a> | La seule arme qui applique le Fléau mortel. +36% de Force de base (+4% / Niv), +14 Pénétration fixe d'armure (+2 / Niv). 28% de chance d'infliger 2 Fléau mortel (+2% / Niv) ; au douzième cumul, la cible perd 12% de ses PV maximum. | Boss · Farum Azula, Abîme (18 %)<br>Maliketh, Lame de Mort (30 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/cleanrot_spear.png" alt="Lance de la Purge" title="Lance de la Purge" loading="lazy"></span> | **Lance de la Purge**<br><span class="chip rar-relique">Relique</span><br><a class="set-lien" href="#armure-de-la-purge">Armure de la Purge</a> | +30% de Force de base (+3% / Niv), +11% de Dextérité de base (+1,5% / Niv). 34% de chance d'infliger 3 Putréfaction (+2% / Niv). | Boss · Elphael, Rempart de l'Arbre (20 %)<br>Chien de la Purge (32 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/radagon_hammer.png" alt="Marteau d'or de Radagon" title="Marteau d'or de Radagon" loading="lazy"></span> | **Marteau d'or de Radagon**<br><span class="chip rar-relique">Relique</span><br><a class="set-lien" href="#ordre-d-or">Ordre d'Or</a> | Le poids de l'Ordre entier, tenu à une main. +41% de Force de base (+4% / Niv), +16 Pénétration fixe d'armure (+2 / Niv). 26% de chance d'étourdir 1 tour (+2% / Niv). | Boss · Trône d'Elden (16 %)<br>Radagon de l'Ordre d'Or (30 %) |
+
+## Armures
+
+| | Objet | Effet | Obtention |
+| :---: | --- | --- | --- |
+| <span class="cadre rar-commun"><img class="gi gi-item" src="/game/items/briar_armor.png" alt="Armure de Ronce" title="Armure de Ronce" loading="lazy"></span> | **Armure de Ronce**<br><span class="chip rar-commun">Commun</span> | +1 Vigueur /Niv, -25% de force. Votre armure vous donne épine constamment. | Boss · Valorage (40 %)<br>Chevalier du Creuset (15 %) |
+| <span class="cadre rar-commun"><img class="gi gi-item" src="/game/items/styptic_boluses.png" alt="Boluses Styptiques" title="Boluses Styptiques" loading="lazy"></span> | **Boluses Styptiques**<br><span class="chip rar-commun">Commun</span> | +5 d'armure (+1 / Niv)Réduit de moitié les charges de Saignement au début de votre tour. | Sanglier Runique (45 %)<br>Chevalier du Creuset (80 %) |
+| <span class="cadre rar-commun"><img class="gi gi-item" src="/game/items/jar_lid_shield.png" alt="Couvercle de jarre" title="Couvercle de jarre" loading="lazy"></span> | **Couvercle de jarre**<br><span class="chip rar-commun">Commun</span><br><a class="set-lien" href="#attirail-de-jarburg">Attirail de Jarburg</a> | Ça ferme. C'est déjà ça. +23 Armure (+3 / Niv). | Boss · Jarburg (36 %)<br>Éclat d'Alexander (42 %) |
+| <span class="cadre rar-commun"><img class="gi gi-item" src="/game/items/leather_vest.png" alt="Veste en Cuir" title="Veste en Cuir" loading="lazy"></span> | **Veste en Cuir**<br><span class="chip rar-commun">Commun</span> | Augmente l'armure de 15. (+1 par Niv) | Boss · Nécrolimbe Est (20 %)<br>Sanglier Runique (60 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/night_cavalry_armor.png" alt="Armure de Cavalier de la Nuit" title="Armure de Cavalier de la Nuit" loading="lazy"></span> | **Armure de Cavalier de la Nuit**<br><span class="chip rar-rare">Rare</span><br><span class="requis">Requiert <span class="statut"><img class="gi gi-inline" src="/game/stats/vigor.png" alt="" loading="lazy">40 Vigueur</span></span> | Requiert 40 de vigueur de base pour être utilisé. +10% de Force (+1% par Niveau) et réduit les dégâts subis en augmentant l'Armure de 15 (+2 / Niv). Et donne 15% de chance d'appliquer 2 saignements | Cavalier de la Nuit (75 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/carian_knight_armor.png" alt="Armure de Chevalier Carien" title="Armure de Chevalier Carien" loading="lazy"></span> | **Armure de Chevalier Carien**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#panoplie-du-chevalier-carien">Panoplie du Chevalier Carien</a> | Vigueur +25%. Ajoute 20% de votre Intelligence totale à votre Armure physique. (+2% / Niv) | Homard Géant (70 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/godrick_knight_armor.png" alt="Armure de Chevalier de Godrick" title="Armure de Chevalier de Godrick" loading="lazy"></span> | **Armure de Chevalier de Godrick**<br><span class="chip rar-rare">Rare</span><br><span class="requis">Requiert <span class="statut"><img class="gi gi-inline" src="/game/stats/vigor.png" alt="" loading="lazy">25 Vigueur</span></span> | Requiert 25 de Vigueur de base. Augmente l'Armure de 20 (+3 / Niv) et la Force de 10% (+1% / Niv). Réduis de 1 les charges de Feu au début de votre tour | Boss · Château de Voile Orage (10 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/crystal_crust_armor.png" alt="Armure de Croûte Cristalline" title="Armure de Croûte Cristalline" loading="lazy"></span> | **Armure de Croûte Cristalline**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#panoplie-du-rempart-de-cristal">Panoplie du Rempart de Cristal</a> | Force +10%. Votre armure est si dense qu'elle augmente votre Force totale de 5% si vous avez plus de 150 d'Armure. (+1% / Niv) | Boss · Liurnia des Lacs (Ouest) (30 %)<br>Boss · Liurnia des Lacs (Est) (50 %)<br>Grande Jarre Vivante (75 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/radahn_lion_armor.png" alt="Armure du Lion de Radahn" title="Armure du Lion de Radahn" loading="lazy"></span> | **Armure du Lion de Radahn**<br><span class="chip rar-rare">Rare</span> | Force +15%. Immunité partielle : Réduit de 2 les charges de Putréfaction et de Saignement au début du tour. | Boss · Château du Lion Rouge (50 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/festival_garb.png" alt="Atours du festival" title="Atours du festival" loading="lazy"></span> | **Atours du festival**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#atours-du-festival">Atours du Festival</a> | Cousus pour danser, pas pour encaisser. +24 Armure (+2 / Niv), +8% de Dextérité de base (+1,5% / Niv), +4 Résistance Folie (+1 tous les 2 / Niv). Chaque tranche de 15 Dextérité de base ajoute 1% (+0,2% / Niv) d'esquive. | Boss · Village de Dominula (26 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/executioner_hood.png" alt="Cagoule de Bourreau" title="Cagoule de Bourreau" loading="lazy"></span> | **Cagoule de Bourreau**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#tenue-du-bourreau">Tenue du Bourreau</a> | Chance de Critique +10% (+1% / Niv). Vigueur -10% : Le poids de la culpabilité affaiblit le corps. | Boss · Sud de Caélid (20 %)<br>Paladin Ailé (45 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/hunter_cap.png" alt="Cape du Chasseur" title="Cape du Chasseur" loading="lazy"></span> | **Cape du Chasseur**<br><span class="chip rar-rare">Rare</span><br><span class="requis">Requiert <span class="statut"><img class="gi gi-inline" src="/game/stats/dexterity.png" alt="" loading="lazy">10 Dextérité</span></span> | Requiert 10 Dex. +5% Armure (+0.5% / Niv). Chaque tranche de 10 Dex de base offre +3% Chance Crit. | Chevalier Banni (85 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/beast_hide_cloak.png" alt="Cape en peau de bête" title="Cape en peau de bête" loading="lazy"></span> | **Cape en peau de bête**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#depouille-bestiale">Dépouille bestiale</a> | Encore chaude. +31 Armure (+3 / Niv), +14% de Vigueur de base (+1,5% / Niv). Chaque tranche de 20 Vigueur de base ajoute 1% de runes gagnées : Gurranq paie aussi l'endurance. | Boss · Sanctuaire Bestial (32 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/crystal_shell_mail.png" alt="Carapace Cristalline" title="Carapace Cristalline" loading="lazy"></span> | **Carapace Cristalline**<br><span class="chip rar-rare">Rare</span> | Intelligence +15%. Chaque tranche de 10 points d'Intelligence de BASE augmente votre Armure de 5%. (+1% / Niv) | Escargot de Cristal (65 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/pumkin_helm.png" alt="Casque de Citrouille" title="Casque de Citrouille" loading="lazy"></span> | **Casque de Citrouille**<br><span class="chip rar-rare">Rare</span> | Réduit les dégâts subis en augmentant l'Armure de 15 (+5 / Niv). Cependant, votre vision est réduite : -15% de Chance de Critique. Vous empêche d'être étourdi pendant 1 tour | Boss · Château de Vent-Hurlant (20 %)<br>Tête de Citrouille Mineure (70 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/rotbloom_mail.png" alt="Cotte Rotfleur" title="Cotte Rotfleur" loading="lazy"></span> | **Cotte Rotfleur**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#fleur-de-putrefaction">Fleur de Putréfaction</a> | Vigueur +12%, +24 Armure (+3 Armure / Niv). Chaque tour, 20% de chance de retirer 1 charge de Putréfaction, Poison, Saignement ou Brûlure. | Boss · Lac de la Putréfaction (33 %)<br>Esprit Putride Ulcéré (70 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/rootbound_plate.png" alt="Cuirasse des Racines" title="Cuirasse des Racines" loading="lazy"></span> | **Cuirasse des Racines**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#vestiges-des-profondeurs-racines">Vestiges des Profondeurs-Racines</a> | Armure +35 (+5 / niv). Réduit de 1 les charges de Saignement et de Brûlure au début du tour. | Boss · Profondeurs de la Souche (33 %)<br>Basilic de Mort (70 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/miser_plate.png" alt="Cuirasse du Grippe-sou" title="Cuirasse du Grippe-sou" loading="lazy"></span> | **Cuirasse du Grippe-sou**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#bourse-de-l-avare">Bourse de l'Avare</a> | Exclusif aux contrats. Convertit vos runes portées en Armure : +3 par tranche de 3 000 runes portées, jusqu'à 25 tranches (+75 Armure max). | Contrat de zone |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/plague_hide_armor.png" alt="Cuirasse pestilentielle" title="Cuirasse pestilentielle" loading="lazy"></span> | **Cuirasse pestilentielle**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#charognard-toxique">Charognard toxique</a> | +80 Armure (+5 / Niv). Manier la peste a un prix : -12 Résistance Poison. | Boss · Marais de la Charogne (30 %)<br>Matriarche de la peste (50 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/arena_colossus_plate.png" alt="Harnois des arènes gelées" title="Harnois des arènes gelées" loading="lazy"></span> | **Harnois des arènes gelées**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#panoplie-du-colosse-des-arenes">Panoplie du colosse des arènes</a> | +65 Armure (+5 / Niv). +8% de Vigueur de base (+1% / Niv). | Boss · Cimes des Géants (24 %)<br>Boss · Leyndell, Cité Royale (18 %)<br>Boss · Plaine Enneigée Consacrée (20 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/oathbound_plate.png" alt="Harnois du Serment" title="Harnois du Serment" loading="lazy"></span> | **Harnois du Serment**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#serment-du-mandataire">Serment du Mandataire</a> | Exclusif aux contrats. +62 Armure. Convertit 29% de votre Armure en Force. | Contrat de zone |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/serpent_scale_mail.png" alt="Maille d'écailles serpentines" title="Maille d'écailles serpentines" loading="lazy"></span> | **Maille d'écailles serpentines**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#livree-du-manoir-du-volcan">Livrée du Manoir du Volcan</a> | Écailles vivantes, tièdes au toucher. +37 Armure (+3 / Niv), +4 Résistance Poison (+1 tous les 2 / Niv). Si votre cible brûle déjà, attise le feu : +1 tour (+1 tous les 5 Niv). | Boss · Manoir du Volcan (26 %)<br>Prêtre blasphématoire (32 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/snail_slime_mantle.png" alt="Manteau de Cristal" title="Manteau de Cristal" loading="lazy"></span> | **Manteau de Cristal**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#panoplie-de-l-assassin-de-givre">Panoplie de l'Assassin de Givre</a> | Dextérité +15%. La finesse ignore l'armure : +1 Pénétration Fixe par tranche de 10 Dex de base. (+1 / Niv) | Escargot de Cristal (65 %)<br>Homard Géant (90 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/archivists_mantle.png" alt="Manteau de l'Archiviste" title="Manteau de l'Archiviste" loading="lazy"></span> | **Manteau de l'Archiviste**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#charge-de-l-archiviste">Charge de l'Archiviste</a> | Exclusif aux contrats. Intelligence +15%. Dégâts de zone +84 et +18 Armure. | Contrat de zone |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/altus_exec_cloak.png" alt="Manteau du verdict" title="Manteau du verdict" loading="lazy"></span> | **Manteau du verdict**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#verdict-de-l-executeur-dore">Verdict de l'Exécuteur doré</a> | Armure +40. Votre silhouette gagne en précision létale. | Boss · Plateau d'Altus (22 %)<br>Chevalier du char d'Altus (55 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/marionette_mask.png" alt="Masque de Soldat Marionnette" title="Masque de Soldat Marionnette" loading="lazy"></span> | **Masque de Soldat Marionnette**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#tenue-du-marionnettiste">Tenue du Marionnettiste</a> | Dextérité +5% (+1% / Niv). Vos mouvements erratiques augmentent votre esquive de 5%. | Marionnettiste Putréfié (55 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/gelmir_dragon_hide.png" alt="Peau draconique calcinée" title="Peau draconique calcinée" loading="lazy"></span> | **Peau draconique calcinée**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#vestiges-draconiques-de-gelmir">Vestiges draconiques de Gelmir</a> | +49 Armure (+4 / Niv). +2 Résistance Gel (+1 tous les 3 / Niv). | Boss · Mont Gelmir (26 %)<br>Inquisiteur du serpent (55 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/lobster_shell_plate.png" alt="Plastron de Carapace de Homard" title="Plastron de Carapace de Homard" loading="lazy"></span> | **Plastron de Carapace de Homard**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#panoplie-du-gardien-des-marais">Panoplie du Gardien des Marais</a> | Vigueur +15% (+3% / Niv). Réduit de 1 les charges de Poison au début de votre tour. | Vierge Ravisseuse (70 %)<br>Main de Doigts Géante (65 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/golden_sentinel_armor.png" alt="Plastron de la Sentinelle" title="Plastron de la Sentinelle" loading="lazy"></span> | **Plastron de la Sentinelle**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#armure-de-la-sentinelle-de-l-arbre">Armure de la Sentinelle de l'Arbre</a> | Armure +30 (+5 / Niv). Vigueur +10%. Réduit la durée de TOUS les statuts négatifs de 1 tour. | Boss · Plateau d'Altus (30 %)<br>Sentinelle de l'Arbre (Altus) (50 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/giant_crusher_plate.png" alt="Plastron du briseur" title="Plastron du briseur" loading="lazy"></span> | **Plastron du briseur**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#panoplie-de-zamor">Panoplie de Zamor</a> | Taillé pour porter un marteau plus lourd que soi. +49 Armure (+4 / Niv), +6% de Force de base (+1% / Niv). Convertit 15% de votre Force de base en Armure supplémentaire. | Boss · Catacombes des Géants (26 %)<br>Héros ancien de Zamor (30 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/sealed_plate.png" alt="Plates scellées" title="Plates scellées" loading="lazy"></span> | **Plates scellées**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#panoplie-de-la-tour-divine">Panoplie de la Tour Divine</a> | Rivetée de sceaux dorés, lourde et muette. +46 Armure (+4 / Niv), +5 Résistance Folie (+1 tous les 2 / Niv). Sous 30% de vos PV, les rivets cèdent : +50% de votre Vigueur convertie en Armure. | Boss · Tour Divine d'Altus (26 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/raya_lucaria_robe.png" alt="Robe d'Érudit de Raya Lucaria" title="Robe d'Érudit de Raya Lucaria" loading="lazy"></span> | **Robe d'Érudit de Raya Lucaria**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#maitrise-de-l-academie">Maîtrise de l'Académie</a> | Intelligence +10% (+1% /Niv) et Vigueur +10% (+1% /Niv). Réduit les dégâts de Poison et de Brûlure. | Boss · Liurnia des Lacs (Ouest) (40 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/ainsel_silk_robe.png" alt="Robe de Soie d'Ainsel" title="Robe de Soie d'Ainsel" loading="lazy"></span> | **Robe de Soie d'Ainsel**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#parure-astrale-d-ainsel">Parure Astrale d'Ainsel</a> | Dex +10%, Armure +18 (+3 / niv). Si vous avez plus de 30 Int de base, gagne 10% d'esquive supplémentaire. | Boss · Rivière Ainsel (33 %)<br>Oracle d'Ainsel (55 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/sage_caelid_robe.png" alt="Robe du Sage de Caélid" title="Robe du Sage de Caélid" loading="lazy"></span> | **Robe du Sage de Caélid**<br><span class="chip rar-rare">Rare</span> | Intelligence +20%. Réduit votre Vigueur de 15%. Convertit 52% de votre Intelligence en Dégâts de zone (+2% / Niv). | Boss · Entrée de Caélid (30 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/shaded_pauldron.png" alt="Spallieres ombragées" title="Spallieres ombragées" loading="lazy"></span> | **Spallieres ombragées**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#panoplie-de-la-ronce">Panoplie de la Ronce</a> | Vernies contre la brume du Château. +33 Armure (+3 / Niv), +5 Résistance Poison (+1 tous les 2 / Niv). 22% (+1% / Niv) de chance, en encaissant un coup, de laisser repousser vos Épines pour 2 tours. | Boss · Château Ombrage (26 %)<br>Rejeton de la Ronce (36 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/plague_writ_shroud.png" alt="Suaire du Bref Pestilent" title="Suaire du Bref Pestilent" loading="lazy"></span> | **Suaire du Bref Pestilent**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#sentence-executoire">Sentence Exécutoire</a> | Exclusif aux contrats. +25 Armure. +13 à toutes les résistances : porter la peste demande d'y survivre. | Contrat de zone |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/quarry_stalkers_garb.png" alt="Tenue du Rabatteur" title="Tenue du Rabatteur" loading="lazy"></span> | **Tenue du Rabatteur**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#livree-du-chasseur-de-primes">Livrée du Chasseur de Primes</a> | Exclusif aux contrats. Dextérité +15%. Esquive +10% et +12 Armure. | Contrat de zone |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/alchimist_suit.png" alt="Veste de l'Alchimiste" title="Veste de l'Alchimiste" loading="lazy"></span> | **Veste de l'Alchimiste**<br><span class="chip rar-rare">Rare</span><br><span class="requis">Requiert <span class="statut"><img class="gi gi-inline" src="/game/stats/intelligence.png" alt="" loading="lazy">20 Intelligence</span></span> | Requiert 20 Intelligence de base. Ajoute 15% (+2% / Niveau) de votre Int de base à votre Vigueur. Vos sorts se divisent : 30% de l'Int de base devient des Dégâts de zone. | Chevalier Banni (75 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/mourners_veil.png" alt="Voile des Endeuillés" title="Voile des Endeuillés" loading="lazy"></span> | **Voile des Endeuillés**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#veille-des-endeuilles">Veille des Endeuillés</a> | Exclusif aux contrats. +57 Armure. Veille : la première fois que vous tombez sous 30% de vos PV dans un combat, vous êtes soigné de 29% de vos PV maximum. | Contrat de zone |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/serpent_king_crown.png" alt="Couronne du roi serpent" title="Couronne du roi serpent" loading="lazy"></span> | **Couronne du roi serpent**<br><span class="chip rar-legendaire">Légendaire</span><br><a class="set-lien" href="#heritage-du-blaspheme">Héritage du Blasphème</a> | Ce qui reste de Rykard tient encore dessus. +39 Armure (+3 / Niv), +9% de Vigueur de base (+1,5% / Niv). En encaissant un coup, regagnez 1,5% (+0,1% / Niv) de vos PV maximum : le serpent boit aussi votre sang. | Boss · Antre de Rykard (24 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/night_cloak.png" alt="Manteau de nuit" title="Manteau de nuit" loading="lazy"></span> | **Manteau de nuit**<br><span class="chip rar-legendaire">Légendaire</span><br><a class="set-lien" href="#tenue-de-la-nuit-eternelle">Tenue de la Nuit éternelle</a> | Taillée pour la nuit : +38 Armure (+3 / Niv), +9% de Dextérité de base (+1% / Niv) et résistance au Gel. Chaque tranche de 20 Dextérité de base ajoute 1% de Chance de Critique : on frappe depuis l'ombre. | Boss · Château Sol (24 %)<br>Spectre d'Eochaid (34 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/silver_tear_mask.png" alt="Masque de Larme d'Argent" title="Masque de Larme d'Argent" loading="lazy"></span> | **Masque de Larme d'Argent**<br><span class="chip rar-legendaire">Légendaire</span> | Tier 5. FORCE +15%. Mimétisme de Force : Vous gagnez +1% (+0.4% / Niveau) de Force pour chaque tranche de 5 points de Dextérité de base. | Larme d'Argent Géante (75 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/mercury_breastplate.png" alt="Plastron de Mercure" title="Plastron de Mercure" loading="lazy"></span> | **Plastron de Mercure**<br><span class="chip rar-legendaire">Légendaire</span> | Tier 5. +20 d'Armure (+1 / Niv). Une armure qui durcit au fur et à mesure que tu reçois des coups, augmentant ton Armure pendant le combat de 1 (+0.2 / Niv). | Larme d'Argent Géante (75 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/azula_black_veil.png" alt="Voile du revenant noir" title="Voile du revenant noir" loading="lazy"></span> | **Voile du revenant noir**<br><span class="chip rar-legendaire">Légendaire</span><br><a class="set-lien" href="#liturgie-du-revenant-noir">Liturgie du revenant noir</a> | +33 Armure (+3 / Niv). +3 Résistance Putréfaction et +2 Résistance Folie (+1 chacune tous les 2 / Niv). | Boss · Palais de Mohgwyn (18 %)<br>Boss · Arbre Sacré de Miquella (20 %)<br>Boss · Farum Azula en Ruines (24 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/haligtree_crest_shield.png" alt="Bouclier au blason de l'Arbre Sacré" title="Bouclier au blason de l'Arbre Sacré" loading="lazy"></span> | **Bouclier au blason de l'Arbre Sacré**<br><span class="chip rar-relique">Relique</span><br><a class="set-lien" href="#armure-de-la-purge">Armure de la Purge</a> | La seule armure qui tienne sous une pluie de spores. +57 Armure (+5 / Niv), +9 Résistance Putréfaction (+1 / Niv). Chaque point de Résistance Putréfaction ajoute 2 d'Armure : la carapace se nourrit de ce qu'elle repousse. | Boss · Elphael, Rempart de l'Arbre (22 %)<br>Chien de la Purge (30 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/ancient_dragon_scale.png" alt="Écaille de dragon ancien" title="Écaille de dragon ancien" loading="lazy"></span> | **Écaille de dragon ancien**<br><span class="chip rar-relique">Relique</span><br><a class="set-lien" href="#depouille-du-dragon-ancien">Dépouille du Dragon ancien</a> | Plus dure que tout ce qui a été forgé depuis. +68 Armure (+6 / Niv), +7 Résistance Gel et +7 Résistance Folie (+1 chacune / Niv). La foudre rebondit sur l'écaille : 5% de l'Armure convertis en Dégâts de zone. | Boss · Enclos des Champions (22 %)<br>Dragon ancien Lansseax (32 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/all_knowing_helm.png" alt="Heaume du Tout-Savant" title="Heaume du Tout-Savant" loading="lazy"></span> | **Heaume du Tout-Savant**<br><span class="chip rar-relique">Relique</span><br><a class="set-lien" href="#parure-du-tout-savant">Parure du Tout-Savant</a> | Cent yeux, aucun sommeil. +63 Armure (+5 / Niv), +17% d'Intelligence de base (+2,5% / Niv), +9 Résistance Folie (+1 / Niv). Convertit 15% de son Intelligence effective en Dégâts de zone supplémentaires. | Boss · Leyndell la Cendreuse (20 %)<br>Gideon Ofnir, le Tout-Savant (32 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/black_beast_mantle.png" alt="Mantel de la bête noire" title="Mantel de la bête noire" loading="lazy"></span> | **Mantel de la bête noire**<br><span class="chip rar-relique">Relique</span><br><a class="set-lien" href="#attirail-de-la-mort-destinee">Attirail de la Mort destinée</a> | Ce que Maliketh portait avant de cesser de parler. +60 Armure (+5 / Niv), +11% de Dextérité de base (+1,5% / Niv). Convertit 15% de votre Dextérité de base en Pénétration fixe d'armure. | Boss · Farum Azula, Abîme (22 %)<br>Maliketh, Lame de Mort (32 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/elden_remembrance_plate.png" alt="Plastron du souvenir d'Elden" title="Plastron du souvenir d'Elden" loading="lazy"></span> | **Plastron du souvenir d'Elden**<br><span class="chip rar-relique">Relique</span><br><a class="set-lien" href="#ordre-d-or">Ordre d'Or</a> | Le dernier morceau d'armure de l'Entre-Terre. +74 Armure (+6 / Niv), +18% de Vigueur de base (+2,5% / Niv). Convertit 10% de sa Vigueur de base en Intelligence, dans le même esprit que le Sceau de l'Ordre d'Or. | Boss · Trône d'Elden (18 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/gravewarden_cloak.png" alt="Robe du fossoyeur" title="Robe du fossoyeur" loading="lazy"></span> | **Robe du fossoyeur**<br><span class="chip rar-relique">Relique</span> | +40 Armure (+3 / Niv), +15 Résistance Putréfaction (+1 / Niv). Vos tics de Poison infligés vous rendent 10% de plus en PV (+1% / Niv). | Boss · Elphael, Rempart de l'Arbre (18 %) |
+
+## Accessoires
+
+| | Objet | Effet | Obtention |
+| :---: | --- | --- | --- |
+| <span class="cadre rar-commun"><img class="gi gi-item" src="/game/items/scholars_ring.png" alt="Anneau d'Érudit" title="Anneau d'Érudit" loading="lazy"></span> | **Anneau d'Érudit**<br><span class="chip rar-commun">Commun</span> | +5 Intelligence (+1 / Niv) | Boss · Nécrolimbe Ouest (20 %)<br>Mage Noble (65 %) |
+| <span class="cadre rar-commun"><img class="gi gi-item" src="/game/items/leather_boots.png" alt="Bottes de Cuir" title="Bottes de Cuir" loading="lazy"></span> | **Bottes de Cuir**<br><span class="chip rar-commun">Commun</span> | +1 Dextérité / Niv. Chaque point de dextérité de base vous procure également 1 de vigueur (max 15) | Troll des Collines (80 %) |
+| <span class="cadre rar-commun"><img class="gi gi-item" src="/game/items/margit_shackle.png" alt="Entraves de Margit" title="Entraves de Margit" loading="lazy"></span> | **Entraves de Margit**<br><span class="chip rar-commun">Commun</span> | Vous gagnez 8% de chance d'étourdir l'ennemi. +1% de force par niveau | Boss · Valorage (20 %) |
+| <span class="cadre rar-commun"><img class="gi gi-item" src="/game/items/rune_fragment.png" alt="Fragment de Runes" title="Fragment de Runes" loading="lazy"></span> | **Fragment de Runes**<br><span class="chip rar-commun">Commun</span> | C'est très joli, mais pas très utile : +1 Intelligence. | Boss · Château de Vent-Hurlant (20 %)<br>Boss · Marais de la Charogne (20 %)<br>Boss · Mont Gelmir (20 %) |
+| <span class="cadre rar-commun"><img class="gi gi-item" src="/game/items/crimson_amber.png" alt="Médaillon d'Ambre" title="Médaillon d'Ambre" loading="lazy"></span> | **Médaillon d'Ambre**<br><span class="chip rar-commun">Commun</span> | Vigueur +1 par Niv | Boss · Nécrolimbe Ouest (30 %) |
+| <span class="cadre rar-commun"><img class="gi gi-item" src="/game/items/troll_necklace.png" alt="Pendentif de Troll" title="Pendentif de Troll" loading="lazy"></span> | **Pendentif de Troll**<br><span class="chip rar-commun">Commun</span> | Intelligence +5 et 45% de chance d'appliquer 3 poison. Si vous avez 20 Intelligence de base, vous gagnez en précision : +1% Chance Crit par tranche de 10 Int de base. (+0.5% / Niv) | Troll des Collines (70 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/finger_stitcher_needle.png" alt="Aiguille à coudre des Doigts" title="Aiguille à coudre des Doigts" loading="lazy"></span> | **Aiguille à coudre des Doigts**<br><span class="chip rar-rare">Rare</span> | Dextérité +12% (+1% / Niv). Infection Croisée : Si vous frappez un ennemi qui saigne, vous lui appliquez du poison du même nombre que de saignement. | Chevalier Troll de Caria (50 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/plague_amulet.png" alt="Amulette de la peste" title="Amulette de la peste" loading="lazy"></span> | **Amulette de la peste**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#charognard-toxique">Charognard toxique</a> | Convertit 35% de votre Intelligence en Dégâts de zone (+2% / Niv). +8 Résistance Poison : de quoi manier la charogne sans trop s'y salir. | Boss · Marais de la Charogne (22 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/bog_amulet.png" alt="Amulette de la Tourbière" title="Amulette de la Tourbière" loading="lazy"></span> | **Amulette de la Tourbière**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#panoplie-du-gardien-des-marais">Panoplie du Gardien des Marais</a> | Vigueur +20%. La pression du marais renforce vos coups : chaque points de Vigueur de base ajoute 0.25 à votre Pénétration d'Armure Fixe. (+0.05 / Niv) pour un maximum de 30 | Boss · Liurnia des Lacs (Est) (40 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/horn_bow_talisman.png" alt="Arc de Corne de Disciple" title="Arc de Corne de Disciple" loading="lazy"></span> | **Arc de Corne de Disciple**<br><span class="chip rar-rare">Rare</span> | Dex +15%. Tir de Précision : Chaque tranche de 10 Dex de base offre +2% (+0.5% / Niv) de chance d'ÉTOURDIR l'ennemi (max 50%). | Archer Ancestral (75 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/leaded_purse.png" alt="Bourse plombée" title="Bourse plombée" loading="lazy"></span> | **Bourse plombée**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#bourse-de-l-avare">Bourse de l'Avare</a> | Exclusif aux contrats. Amplifie Force et Armure de 2% par tranche de 5 000 runes portées, jusqu'à 20 tranches (+40% max). Absolution du Grippe-sou (panoplie complète) : une fois par expédition, si vous alliez mourir, la moitié de vos runes portées vous sauve la vie à la place. | Contrat de zone |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/ainsel_starmap.png" alt="Carte Stellaire d'Ainsel" title="Carte Stellaire d'Ainsel" loading="lazy"></span> | **Carte Stellaire d'Ainsel**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#parure-astrale-d-ainsel">Parure Astrale d'Ainsel</a> | Intelligence +18%. Chaque tranche de 10 Intelligence investie ajoute 3 Dégâts de zone (+1 / Niv). Un ennemi gelé subit aussi 1 Brûlure. | Boss · Rivière Ainsel (33 %)<br>Oracle d'Ainsel (55 %)<br>Astre Déchu Juvénile (45 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/unsigned_clause.png" alt="Clause non Signée" title="Clause non Signée" loading="lazy"></span> | **Clause non Signée**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#charge-de-l-archiviste">Charge de l'Archiviste</a> | Exclusif aux contrats. Convertit 48% de votre Intelligence en dégâts de zone. | Contrat de zone |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/burned_dragon_hearth.png" alt="Cœur de Dragon Brûlé" title="Cœur de Dragon Brûlé" loading="lazy"></span> | **Cœur de Dragon Brûlé**<br><span class="chip rar-rare">Rare</span> | Le coeur de dragon pompe votre vigueur -0.8 / Niveau. Si vous touchez un ennemi brulé, vous vous soignez de 10PV / Niveau | Boss · Lac de Nécrolimbe (15 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/rotten_dragon_heart.png" alt="Cœur de Dragon Putréfié" title="Cœur de Dragon Putréfié" loading="lazy"></span> | **Cœur de Dragon Putréfié**<br><span class="chip rar-rare">Rare</span> | Vos attaques ont 40% de chance d'infliger 3 Putréfactions. Augmente vos dégâts de 20% contre les ennemis infectés. | Boss · Tertre Draconique (100 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/ancestral_spirit_horn.png" alt="Corne de l'Esprit Ancestral" title="Corne de l'Esprit Ancestral" loading="lazy"></span> | **Corne de l'Esprit Ancestral**<br><span class="chip rar-rare">Rare</span> | Vigueur +15%. Chant de Vie : Tant que l'ennemi est ÉTOURDI, chaque coup vous soigne de 2% de vos PV Max. | Boss · Rivière Siofra (50 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/ancestral_renaissance_horn.png" alt="Corne de la Renaissance Ancestrale" title="Corne de la Renaissance Ancestrale" loading="lazy"></span> | **Corne de la Renaissance Ancestrale**<br><span class="chip rar-rare">Rare</span> | Tier 5. Force et Intelligence +15%. Harmonie Primordiale : Augmente votre Force de 1% pour chaque point d'Intelligence de base. Cycle de Vie : Une fois par donjon, si vos PV tombent sous 5%, vos PV sont restaurés à 25% de vos PV Max. | Boss · Rivière Siofra (5 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/heavy_crystal_gauntlets.png" alt="Gantelets de Cristal Massif" title="Gantelets de Cristal Massif" loading="lazy"></span> | **Gantelets de Cristal Massif**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#panoplie-du-rempart-de-cristal">Panoplie du Rempart de Cristal</a> | Force +10%. Vous avez 20% de chance de vous appliquer 1 épine (+0.5 durée / Niveau). | Boss · Liurnia des Lacs (Ouest) (30 %)<br>Grande Jarre Vivante (75 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/black_knife_gauntlets.png" alt="Gantelets de Mailles Noires" title="Gantelets de Mailles Noires" loading="lazy"></span> | **Gantelets de Mailles Noires**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#panoplie-de-l-assassin-de-givre">Panoplie de l'Assassin de Givre</a> | Dextérité +10%. Vos coups critiques sont plus brutaux (+0.1x Deg. Crit. / Niv). | Boss · Liurnia des Lacs (Sud) (30 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/vermilion_seed.png" alt="Graine de Vermillon" title="Graine de Vermillon" loading="lazy"></span> | **Graine de Vermillon**<br><span class="chip rar-rare">Rare</span><br><span class="requis">Requiert <span class="statut"><img class="gi gi-inline" src="/game/stats/vigor.png" alt="" loading="lazy">42 Vigueur</span></span> | Requiert 42 de Vigueur. +10% Vigueur (+1% / Niv). Vous soigne de 1% de vos PV Max à chaque coup porté. | Boss · Entrée de Caélid (20 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/rotbloom_idol.png" alt="Idole Rotfleur" title="Idole Rotfleur" loading="lazy"></span> | **Idole Rotfleur**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#fleur-de-putrefaction">Fleur de Putréfaction</a> | +8% Chance de Critique (+0,4% / Niv). Chaque affliction présente sur la cible donne +4 Pénétration fixe. Sous 20% de vos PV, vous gagnez Épines pendant 2 tours. | Boss · Lac de la Putréfaction (33 %)<br>Revenant Putréchevalier (55 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/winged_sword_insignia.png" alt="Insigne de l'Épée Ailée" title="Insigne de l'Épée Ailée" loading="lazy"></span> | **Insigne de l'Épée Ailée**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#tenue-du-marionnettiste">Tenue du Marionnettiste</a> | Dextérité +10%. Augmente vos Dégâts Critiques de 0.1x pour chaque tranche de 10 points de Dextérité de BASE. (+0.02x / Niv) | Boss · Entrée de Caélid (35 %)<br>Chevalier de Caélid (85 %)<br>Corbeau Monstrueux (40 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/widows_token.png" alt="Jeton de la Veuve" title="Jeton de la Veuve" loading="lazy"></span> | **Jeton de la Veuve**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#veille-des-endeuilles">Veille des Endeuillés</a> | Exclusif aux contrats. Vigueur +12%. Soins reçus +52%. | Contrat de zone |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/moon_of_nokstella.png" alt="Lune de Nokstella" title="Lune de Nokstella" loading="lazy"></span> | **Lune de Nokstella**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#panoplie-du-chevalier-carien">Panoplie du Chevalier Carien</a> | Chaque tranche de 10 points d'Int de BASE augmente vos Dégâts de Zone (Splash) de 1 dégât et vos dégâts Splash sont augmentés de 15%. (+2% / Niv) | Boss · Liurnia des Lacs (Sud) (20 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/forged_grip.png" alt="Manche Forgée" title="Manche Forgée" loading="lazy"></span> | **Manche Forgée**<br><span class="chip rar-rare">Rare</span> | Vous convertissez -15% de Dex et de Force en dégats de zone. Chaque niveau du Manche forgé multiplie le gain de 20% | Boss · Entrée de Voile Orage (50 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/bailiffs_brand.png" alt="Marque de l'Huissier" title="Marque de l'Huissier" loading="lazy"></span> | **Marque de l'Huissier**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#sentence-executoire">Sentence Exécutoire</a> | Exclusif aux contrats. Pénétration d'armure +28. Chaque coup a 43% de chance d'appliquer 2 cumuls de Folie. | Contrat de zone |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/karolos_mask.png" alt="Masque de Pierre d'Éclat de Karolos" title="Masque de Pierre d'Éclat de Karolos" loading="lazy"></span> | **Masque de Pierre d'Éclat de Karolos**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#maitrise-de-l-academie">Maîtrise de l'Académie</a> | Intelligence +15%. Augmente votre armure de 2% par Niveau. 40% de chance d'infliger brûlure. | Boss · Académie de Raya Lucaria (40 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/guillotine_pendant.png" alt="Pendentif de la Guillotine" title="Pendentif de la Guillotine" loading="lazy"></span> | **Pendentif de la Guillotine**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#tenue-du-bourreau">Tenue du Bourreau</a> | Force +10%. Sous 30% des PV de l'ennemi, +36% de Chance de Critique (+1% / Niv). | Boss · Sud de Caélid (20 %)<br>Paladin Ailé (45 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/starlight_pendant.png" alt="Pendentif de Lumière Stellaire" title="Pendentif de Lumière Stellaire" loading="lazy"></span> | **Pendentif de Lumière Stellaire**<br><span class="chip rar-rare">Rare</span> | Int +20%. Gelure Astrale : Frapper un ennemi ÉTOURDI applique instantanément 5 charges de GELURE. | Archer Ancestral (15 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/ledger_of_debts.png" alt="Registre des Dettes" title="Registre des Dettes" loading="lazy"></span> | **Registre des Dettes**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#livree-du-chasseur-de-primes">Livrée du Chasseur de Primes</a> | Exclusif aux contrats. +43% de gain de runes. Dette exigée : votre armure est réduite de 8%. | Contrat de zone |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/seal_of_the_pact.png" alt="Sceau du Pacte" title="Sceau du Pacte" loading="lazy"></span> | **Sceau du Pacte**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#serment-du-mandataire">Serment du Mandataire</a> | Exclusif aux contrats. Force +12%. Pénétration d'armure +42. | Contrat de zone |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/radagon_scarseal.png" alt="Sceau Meurtri de Radagon" title="Sceau Meurtri de Radagon" loading="lazy"></span> | **Sceau Meurtri de Radagon**<br><span class="chip rar-rare">Rare</span> | Vous gagnez un peu de points dans toutes les stats +5% (+1%/Niv) mais perdez 20 d'armure | Boss · Péninsule larmoyante (50 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/prince_bark_talisman.png" alt="Talisman d'Écorce Princière" title="Talisman d'Écorce Princière" loading="lazy"></span> | **Talisman d'Écorce Princière**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#vestiges-des-profondeurs-racines">Vestiges des Profondeurs-Racines</a> | Vigueur +15%. Chaque tranche de 100 Armure soigne 1,1% de vos PV max à chaque coup porté (+0,1% / Niv). | Boss · Profondeurs de la Souche (33 %)<br>Vestige de Siluria (55 %)<br>Basilic de Mort (40 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/lunar_resilience_talisman.png" alt="Talisman de Résilience Lunaire" title="Talisman de Résilience Lunaire" loading="lazy"></span> | **Talisman de Résilience Lunaire**<br><span class="chip rar-rare">Rare</span> | Vigueur +15% (+2% / Niv). Armure de Souffrance : Gagnez +20 d'Armure pour chaque effet de statut négatif DIFFÉRENTS qui vous affecte actuellement. | Boss · Manoir de Caria (70 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/sentinel_greatshield_talisman.png" alt="Talisman du Grand Bouclier" title="Talisman du Grand Bouclier" loading="lazy"></span> | **Talisman du Grand Bouclier**<br><span class="chip rar-rare">Rare</span><br><a class="set-lien" href="#armure-de-la-sentinelle-de-l-arbre">Armure de la Sentinelle de l'Arbre</a> | Vigueur +10% (+1% / Niv). La sève de l'Arbre coule en vous : si vous avez le statut 'Épines', vous récupérez 5 PV (+2 / Niv) au début du tour. | Boss · Plateau d'Altus (40 %)<br>Visage de Ver (70 %) |
+| <span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/talisman_wayfarer.png" alt="Talisman du veilleur de sentier" title="Talisman du veilleur de sentier" loading="lazy"></span> | **Talisman du veilleur de sentier**<br><span class="chip rar-rare">Rare</span> | +9% de runes gagnées (+1% / Niv). | Boss · Terre Interdite (22 %)<br>Boss · Arbre Sacré de Miquella (18 %)<br>Boss · Farum Azula en Ruines (24 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/tower_seal_ring.png" alt="Anneau du sceau" title="Anneau du sceau" loading="lazy"></span> | **Anneau du sceau**<br><span class="chip rar-legendaire">Légendaire</span><br><a class="set-lien" href="#panoplie-de-la-tour-divine">Panoplie de la Tour Divine</a> | Scelle vos plaies : +12% (+1% / Niv) de Vigueur effective, mais les soins reçus sont réduits de moitié. | Boss · Tour Divine d'Altus (16 %)<br>Gargouille de la Tour (32 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/deathroot_charm.png" alt="Charme de racine de mort" title="Charme de racine de mort" loading="lazy"></span> | **Charme de racine de mort**<br><span class="chip rar-legendaire">Légendaire</span><br><a class="set-lien" href="#depouille-bestiale">Dépouille bestiale</a> | Gurranq récompense ceux qui lui rapportent : +30% de runes. | Boss · Sanctuaire Bestial (24 %)<br>Lame noire bestiale (38 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/glintstone_dragon_heart.png" alt="Cœur de Dragon d'Éclat" title="Cœur de Dragon d'Éclat" loading="lazy"></span> | **Cœur de Dragon d'Éclat**<br><span class="chip rar-legendaire">Légendaire</span> | La faim de Smarag : Convertit 100% de votre Intelligence de base en Force. Cependant, la magie pèse sur votre corps : -35% Vigueur. | Boss · Marais de Liurnia (100 %)<br>Smarag, Dragon de Pierre d'Éclat (100 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/starlight_shard.png" alt="Éclat de lumière stellaire" title="Éclat de lumière stellaire" loading="lazy"></span> | **Éclat de lumière stellaire**<br><span class="chip rar-legendaire">Légendaire</span><br><a class="set-lien" href="#tenue-de-la-nuit-eternelle">Tenue de la Nuit éternelle</a> | +14% d'Intelligence de base (+2,5% / Niv). La lumière des astres porte les sorts. | Boss · Château Sol (16 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/carian_troll_gauntlet.png" alt="Gantelet du Troll de Caria" title="Gantelet du Troll de Caria" loading="lazy"></span> | **Gantelet du Troll de Caria**<br><span class="chip rar-legendaire">Légendaire</span> | Force +10% (+1% / Niv). Force de Frappe : Frapper un ennemi étourdi (STUN) propage 100% de vos dégâts à tous les autres ennemis du groupe. | Chevalier Troll de Caria (50 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/madding_charm.png" alt="Grelot affolant" title="Grelot affolant" loading="lazy"></span> | **Grelot affolant**<br><span class="chip rar-legendaire">Légendaire</span><br><a class="set-lien" href="#atours-du-festival">Atours du Festival</a> | Se nourrit de la Folie de votre proie : +2 de Force par cumul porte par votre cible (+1 tous les 3 Niv). | Boss · Village de Dominula (16 %)<br>Danseuse du mat (30 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/arena_colossus_token.png" alt="Jeton du gladiateur indompté" title="Jeton du gladiateur indompté" loading="lazy"></span> | **Jeton du gladiateur indompté**<br><span class="chip rar-legendaire">Légendaire</span><br><a class="set-lien" href="#panoplie-du-colosse-des-arenes">Panoplie du colosse des arènes</a> | Convertit 13% de votre Armure en Force (+1% / Niv). | Boss · Cimes des Géants (18 %)<br>Boss · Terre Interdite (18 %)<br>Cavalerie nocturne (28 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/stormhawk_feather.png" alt="Plume de Faucon de Tempête" title="Plume de Faucon de Tempête" loading="lazy"></span> | **Plume de Faucon de Tempête**<br><span class="chip rar-legendaire">Légendaire</span> | Vents de tempête : +2% Str, Dex et Int par Niveau. +25% dégâts contre les 'Greffés'. | Chevalier de Caélid (65 %)<br>Corbeau Monstrueux (50 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/jar_luck_charm.png" alt="Porte-bonheur de Jarburg" title="Porte-bonheur de Jarburg" loading="lazy"></span> | **Porte-bonheur de Jarburg**<br><span class="chip rar-legendaire">Légendaire</span><br><a class="set-lien" href="#attirail-de-jarburg">Attirail de Jarburg</a> | Les jarres sont généreuses : +43% de runes gagnées (+3% / Niv). | Boss · Jarburg (26 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/celestial_dew_talisman.png" alt="Rosée Céleste Bénie" title="Rosée Céleste Bénie" loading="lazy"></span> | **Rosée Céleste Bénie**<br><span class="chip rar-legendaire">Légendaire</span> | Tier 5. Vigueur +20%. +2% de Force par niveau. Absolution : Une fois par combat, si vos PV tombent sous 30%, tous vos effets de statut négatifs sont purifiés et vous gagnez +50 d'Armure pour 3 tours. | Boss · Nokron, Cité Éternelle (50 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/godrick_great_rune.png" alt="Rune Majeure de Godrick" title="Rune Majeure de Godrick" loading="lazy"></span> | **Rune Majeure de Godrick**<br><span class="chip rar-legendaire">Légendaire</span> | Une rune restaurant le pouvoir de la lignée dorée. +15% d'intelligence (+1.5% / Niv). Vous donne 10% d'étourdire l'ennemi pendant 1 tour (+1 de durée quand la rune atteint le niveau 10) | Boss · Château de Voile Orage (40 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/briar_thorn_seal.png" alt="Sceau d'épines" title="Sceau d'épines" loading="lazy"></span> | **Sceau d'épines**<br><span class="chip rar-legendaire">Légendaire</span><br><a class="set-lien" href="#panoplie-de-la-ronce">Panoplie de la Ronce</a> | Convertit votre armure en représailles : +1 de Force par 10 d'armure, et jusqu'à 1 par 8 au niveau maximum. | Boss · Château Ombrage (16 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/zamor_ice_seal.png" alt="Sceau de givre de Zamor" title="Sceau de givre de Zamor" loading="lazy"></span> | **Sceau de givre de Zamor**<br><span class="chip rar-legendaire">Légendaire</span><br><a class="set-lien" href="#panoplie-de-zamor">Panoplie de Zamor</a> | +11% de Force de base (+1,5% / Niv) et +6 résistance au Gel (+1 / Niv) : tenir dans le froid et frapper dedans. 18% de chance d'infliger 2 Gelure au contact. | Boss · Catacombes des Géants (16 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/altus_exec_sigil.png" alt="Sceau du bourreau" title="Sceau du bourreau" loading="lazy"></span> | **Sceau du bourreau**<br><span class="chip rar-legendaire">Légendaire</span><br><a class="set-lien" href="#verdict-de-l-executeur-dore">Verdict de l'Exécuteur doré</a> | Critique +8%. Les ennemis saignants prennent une exécution supplémentaire. | Boss · Plateau d'Altus (14 %)<br>Boss · Leyndell, Cité Royale (20 %)<br>Veilleur de l'Arbre (30 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/manor_contract_seal.png" alt="Sceau du contrat" title="Sceau du contrat" loading="lazy"></span> | **Sceau du contrat**<br><span class="chip rar-legendaire">Légendaire</span><br><a class="set-lien" href="#livree-du-manoir-du-volcan">Livrée du Manoir du Volcan</a> | Le Manoir paie à la tête : +25% de runes, mais votre armure baisse de 10%. | Boss · Manoir du Volcan (16 %)<br>Vierge de Fer (34 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/talisman_posture.png" alt="Talisman de posture de duelliste" title="Talisman de posture de duelliste" loading="lazy"></span> | **Talisman de posture de duelliste**<br><span class="chip rar-legendaire">Légendaire</span> | +34 Armure (+4 / Niv). +5,5% de réduction des dégâts de boss (+0,5% / Niv). Convertit 8,4% de votre Armure en Force (+0,4% / Niv). | Boss · Cimes des Géants (18 %)<br>Boss · Leyndell, Cité Royale (20 %)<br>Boss · Plaine Enneigée Consacrée (20 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/talisman_storm_dragon.png" alt="Talisman de tempête draconique" title="Talisman de tempête draconique" loading="lazy"></span> | **Talisman de tempête draconique**<br><span class="chip rar-legendaire">Légendaire</span> | +16 Dégâts de zone (+6 / Niv). +6% d'Intelligence de base (+1% / Niv). | Boss · Mont Gelmir (20 %) |
+| <span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/talisman_execution.png" alt="Talisman du couperet final" title="Talisman du couperet final" loading="lazy"></span> | **Talisman du couperet final**<br><span class="chip rar-legendaire">Légendaire</span> | +6,6% Chance de Critique (+0,6% / Niv). +14% Dégâts Critiques (+2% / Niv). | Chevalier du char d'Altus (35 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/lansseax_glaive_ring.png" alt="Anneau de la glaive de Lansseax" title="Anneau de la glaive de Lansseax" loading="lazy"></span> | **Anneau de la glaive de Lansseax**<br><span class="chip rar-relique">Relique</span><br><a class="set-lien" href="#depouille-du-dragon-ancien">Dépouille du Dragon ancien</a> | La foudre rouge suit vos coups. Convertit 22% de votre Force en Dégâts de zone (+2% / Niv). | Boss · Enclos des Champions (16 %)<br>Dragon ancien Lansseax (34 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/blasphemous_chalice.png" alt="Calice blasphématoire" title="Calice blasphématoire" loading="lazy"></span> | **Calice blasphématoire**<br><span class="chip rar-relique">Relique</span><br><a class="set-lien" href="#heritage-du-blaspheme">Héritage du Blasphème</a> | +12% de Vigueur de base (+2,5% / Niv). Vol de vie : chaque coup porte vous rend 1% (+0.1% / Niv) de vos points de vie maximum. | Boss · Antre de Rykard (14 %)<br>Prêtre blasphématoire (34 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/azula_black_idol.png" alt="Idole du crépuscule pourri" title="Idole du crépuscule pourri" loading="lazy"></span> | **Idole du crépuscule pourri**<br><span class="chip rar-relique">Relique</span><br><a class="set-lien" href="#liturgie-du-revenant-noir">Liturgie du revenant noir</a> | Par affliction active sur vous parmi Poison, Putréfaction, Gel et Étourdissement : +6 Intelligence (+1 / Niv) et +4% Pénétration, cette pénétration plafonnant à 20%. | Boss · Arbre Sacré de Miquella (20 %)<br>Boss · Farum Azula en Ruines (16 %)<br>Envoyé oracle (26 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/gelmir_dragon_eye.png" alt="Œil de dragon rougi" title="Œil de dragon rougi" loading="lazy"></span> | **Œil de dragon rougi**<br><span class="chip rar-relique">Relique</span><br><a class="set-lien" href="#vestiges-draconiques-de-gelmir">Vestiges draconiques de Gelmir</a> | +5,5% Chance de Critique (+0,5% / Niv). Convertit 24% de votre Intelligence en Dégâts de zone (+2% / Niv). | Boss · Mont Gelmir (12 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/destined_death_rune.png" alt="Rune de la Mort destinée" title="Rune de la Mort destinée" loading="lazy"></span> | **Rune de la Mort destinée**<br><span class="chip rar-relique">Relique</span><br><a class="set-lien" href="#attirail-de-la-mort-destinee">Attirail de la Mort destinée</a> | +18% de Force de base (+2,5% / Niv). Chaque coup ajoute 2 cumuls de Fléau mortel, en plus de ceux de votre arme. | Boss · Farum Azula, Abîme (15 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/golden_order_seal.png" alt="Sceau de l'Ordre d'Or" title="Sceau de l'Ordre d'Or" loading="lazy"></span> | **Sceau de l'Ordre d'Or**<br><span class="chip rar-relique">Relique</span><br><a class="set-lien" href="#ordre-d-or">Ordre d'Or</a> | Répartit la Vigueur dans l'Intelligence, et l'inverse. Convertit 20% de votre Vigueur en Intelligence, puis 10%% de l'Intelligence obtenue en Vigueur (+2% et +1% / Niv). | Boss · Trône d'Elden (14 %)<br>Radagon de l'Ordre d'Or (32 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/ashen_capital_seal.png" alt="Sceau de la capitale cendreuse" title="Sceau de la capitale cendreuse" loading="lazy"></span> | **Sceau de la capitale cendreuse**<br><span class="chip rar-relique">Relique</span><br><a class="set-lien" href="#parure-du-tout-savant">Parure du Tout-Savant</a> | +26 Armure (+4 / Niv) et +14% d'Intelligence de base (+1,5% / Niv) : de quoi compenser la cendre qui ronge les plaques. Chaque tranche de 20 Intelligence effective amplifie vos dégâts de zone de 2%. | Boss · Leyndell la Cendreuse (15 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/necromancer_seal.png" alt="Sceau nécromantique" title="Sceau nécromantique" loading="lazy"></span> | **Sceau nécromantique**<br><span class="chip rar-relique">Relique</span> | +15% d'Intelligence de base (+1,5% / Niv). Vos tics de Poison infligés vous rendent 30% de leurs dégâts en PV (+2% / Niv). | Boss · Elphael, Rempart de l'Arbre (18 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/talisman_blackrot.png" alt="Talisman de corruption rituelle" title="Talisman de corruption rituelle" loading="lazy"></span> | **Talisman de corruption rituelle**<br><span class="chip rar-relique">Relique</span> | Vos Résistances Poison, Gel, Folie et Putréfaction cumulées donnent 1,1% de Pénétration (+0,1% / Niv) et 0,44% de Chance de Critique (+0,04% / Niv) par point, plafonnés à 25% et 12%. | Boss · Plaine Enneigée Consacrée (16 %)<br>Boss · Palais de Mohgwyn (20 %)<br>Boss · Arbre Sacré de Miquella (18 %) |
+| <span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/scarlet_bloom_charm.png" alt="Talisman de floraison écarlate" title="Talisman de floraison écarlate" loading="lazy"></span> | **Talisman de floraison écarlate**<br><span class="chip rar-relique">Relique</span><br><a class="set-lien" href="#armure-de-la-purge">Armure de la Purge</a> | +15% d'Intelligence de base (+2,5% / Niv), +4 Résistance Putréfaction (+1 tous les 2 / Niv). | Boss · Elphael, Rempart de l'Arbre (16 %) |
 
 ## Panoplies
 
+Porter plusieurs pièces d’une même panoplie active ses bonus. Les cinq panoplies de contrat ne s’obtiennent que par les [contrats de zone](./systems#contrats-de-zone).
+
 ### Serment du Mandataire
 
-*Pièces : Lame du Serment, Harnois du Serment, Sceau du Pacte*
+<div class="set-pieces"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/oath_blade.png" alt="Lame du Serment" title="Lame du Serment" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/oathbound_plate.png" alt="Harnois du Serment" title="Harnois du Serment" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/seal_of_the_pact.png" alt="Sceau du Pacte" title="Sceau du Pacte" loading="lazy"></span> <span class="chip rar-legendaire">Panoplie de contrat · Force</span></div>
+
+*Lame du Serment · Harnois du Serment · Sceau du Pacte*
 
 - **2 pièces** — Force totale +12%.
-- **3 pièces** — Parole tenue : Force totale +25% et penetration d'armure +25.
+- **3 pièces** — Parole tenue : Force totale +25% et pénétration d'armure +25.
 
-### Livree du Chasseur de Primes
+### Livrée du Chasseur de Primes
 
-*Pièces : Tranchant du Traqueur, Tenue du Rabatteur, Registre des Dettes*
+<div class="set-pieces"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/hunters_edge.png" alt="Tranchant du Traqueur" title="Tranchant du Traqueur" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/quarry_stalkers_garb.png" alt="Tenue du Rabatteur" title="Tenue du Rabatteur" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/ledger_of_debts.png" alt="Registre des Dettes" title="Registre des Dettes" loading="lazy"></span> <span class="chip rar-legendaire">Panoplie de contrat · Dextérité</span></div>
 
-- **2 pièces** — Dexterite totale +12% et Chance Crit +5%.
-- **3 pièces** — Prime encaissee : +1 attaque par tour et +0.4x Degats Crit.
+*Tranchant du Traqueur · Tenue du Rabatteur · Registre des Dettes*
+
+- **2 pièces** — Dextérité totale +12% et Chance Crit +5%.
+- **3 pièces** — Prime encaissée : +1 attaque par tour et +0.4x Dégâts Crit.
 
 ### Charge de l'Archiviste
 
-*Pièces : Bref de Ruine, Manteau de l'Archiviste, Clause non Signee*
+<div class="set-pieces"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/writ_of_ruin.png" alt="Bref de Ruine" title="Bref de Ruine" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/archivists_mantle.png" alt="Manteau de l'Archiviste" title="Manteau de l'Archiviste" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/unsigned_clause.png" alt="Clause non Signée" title="Clause non Signée" loading="lazy"></span> <span class="chip rar-legendaire">Panoplie de contrat · Intelligence</span></div>
+
+*Bref de Ruine · Manteau de l'Archiviste · Clause non Signée*
 
 - **2 pièces** — Intelligence totale +12%.
-- **3 pièces** — Jugement rendu : Intelligence +22% et degats de zone +50%.
+- **3 pièces** — Jugement rendu : Intelligence +22% et dégâts de zone +50%.
 
-### Veille des Endeuilles
+### Veille des Endeuillés
 
-*Pièces : Pavois de la Veille, Voile des Endeuilles, Jeton de la Veuve*
+<div class="set-pieces"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/vigil_greatshield.png" alt="Pavois de la Veille" title="Pavois de la Veille" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/mourners_veil.png" alt="Voile des Endeuillés" title="Voile des Endeuillés" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/widows_token.png" alt="Jeton de la Veuve" title="Jeton de la Veuve" loading="lazy"></span> <span class="chip rar-legendaire">Panoplie de contrat · Vigueur</span></div>
+
+*Pavois de la Veille · Voile des Endeuillés · Jeton de la Veuve*
 
 - **2 pièces** — Vigueur totale +12% et +40 Armure.
-- **3 pièces** — Veille tenue : degats des boss reduits de 15% et soins recus +40%.
+- **3 pièces** — Veille tenue : dégâts des boss réduits de 15% et soins reçus +40%.
 
-### Sentence Executoire
+### Sentence Exécutoire
 
-*Pièces : Croc du Verdict, Suaire du Bref Pestilent, Marque de l'Huissier*
+<div class="set-pieces"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/verdict_fang.png" alt="Croc du Verdict" title="Croc du Verdict" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/plague_writ_shroud.png" alt="Suaire du Bref Pestilent" title="Suaire du Bref Pestilent" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/bailiffs_brand.png" alt="Marque de l'Huissier" title="Marque de l'Huissier" loading="lazy"></span> <span class="chip rar-legendaire">Panoplie de contrat · Afflictions</span></div>
 
-- **2 pièces** — +6 a toutes les resistances et penetration d'armure +15.
-- **3 pièces** — Peine appliquee : Force +18% et penetration d'armure +40.
+*Croc du Verdict · Suaire du Bref Pestilent · Marque de l'Huissier*
+
+- **2 pièces** — +6 à toutes les résistances et pénétration d'armure +15.
+- **3 pièces** — Peine appliquée : Force +18% et pénétration d'armure +40.
 
 ### Panoplie du Chevalier Carien
 
-*Pièces : Bâton de Pierre d'Éclat Carien, Lune de Nokstella, Armure de Chevalier Carien*
+<div class="set-pieces"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/carian_glintstone_staff.png" alt="Bâton de Pierre d'Éclat Carien" title="Bâton de Pierre d'Éclat Carien" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/moon_of_nokstella.png" alt="Lune de Nokstella" title="Lune de Nokstella" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/carian_knight_armor.png" alt="Armure de Chevalier Carien" title="Armure de Chevalier Carien" loading="lazy"></span></div>
+
+*Bâton de Pierre d'Éclat Carien · Lune de Nokstella · Armure de Chevalier Carien*
 
 - **2 pièces** — Intelligence totale +10%.
 - **3 pièces** — Intelligence totale +20% et Chance Crit +10%.
 
-### Set de l'Assassin de Givre
+### Panoplie de l'Assassin de Givre
 
-*Pièces : Manteau de Cristal, Hachette de Givre, Gantelets de Mailles Noires*
+<div class="set-pieces"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/snail_slime_mantle.png" alt="Manteau de Cristal" title="Manteau de Cristal" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/icerind_hatchet.png" alt="Hachette de Givre" title="Hachette de Givre" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/black_knife_gauntlets.png" alt="Gantelets de Mailles Noires" title="Gantelets de Mailles Noires" loading="lazy"></span></div>
+
+*Manteau de Cristal · Hachette de Givre · Gantelets de Mailles Noires*
 
 - **2 pièces** — Dextérité totale +10%.
 - **3 pièces** — 30% de la Dex convertie en Force et +0.2x Dégâts Crit.
 
 ### Tenue du Marionnettiste
 
-*Pièces : Insigne de l'Épée Ailée, Cimeterre de Marionnette, Masque de Soldat Marionnette*
+<div class="set-pieces"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/winged_sword_insignia.png" alt="Insigne de l'Épée Ailée" title="Insigne de l'Épée Ailée" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/marionette_scimitar.png" alt="Cimeterre de Marionnette" title="Cimeterre de Marionnette" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/marionette_mask.png" alt="Masque de Soldat Marionnette" title="Masque de Soldat Marionnette" loading="lazy"></span></div>
+
+*Insigne de l'Épée Ailée · Cimeterre de Marionnette · Masque de Soldat Marionnette*
 
 - **2 pièces** — Jointures Souples : Dextérité totale +15%.
 - **3 pièces** — Frénésie : Gagnez +1 Attaque par tour.
 
 ### Maîtrise de l'Académie
 
-*Pièces : Bâton d'Éclat de l'Académie, Robe d'Érudit de Raya Lucaria, Masque de Pierre d'Éclat de Karolos*
+<div class="set-pieces"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/academy_glintstone_staff.png" alt="Bâton d'Éclat de l'Académie" title="Bâton d'Éclat de l'Académie" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/raya_lucaria_robe.png" alt="Robe d'Érudit de Raya Lucaria" title="Robe d'Érudit de Raya Lucaria" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/karolos_mask.png" alt="Masque de Pierre d'Éclat de Karolos" title="Masque de Pierre d'Éclat de Karolos" loading="lazy"></span></div>
+
+*Bâton d'Éclat de l'Académie · Robe d'Érudit de Raya Lucaria · Masque de Pierre d'Éclat de Karolos*
 
 - **2 pièces** — Érudition : Intelligence totale +20%.
 - **3 pièces** — Marteau de Haima : Convertit 80% de votre Intelligence totale en Force.
 
 ### Panoplie du Gardien des Marais
 
-*Pièces : Grand Marteau des Marais, Plastron de Carapace de Homard, Amulette de la Tourbière*
+<div class="set-pieces"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/marsh_great_hammer.png" alt="Grand Marteau des Marais" title="Grand Marteau des Marais" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/lobster_shell_plate.png" alt="Plastron de Carapace de Homard" title="Plastron de Carapace de Homard" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/bog_amulet.png" alt="Amulette de la Tourbière" title="Amulette de la Tourbière" loading="lazy"></span></div>
+
+*Grand Marteau des Marais · Plastron de Carapace de Homard · Amulette de la Tourbière*
 
 - **2 pièces** — Constitution de Fer : Convertit 20% de votre Vigueur totale en Force.
 - **3 pièces** — Force Tellurique : Convertit 10% de votre Vigueur totale en Armure.
 
-### Set du Rempart de Cristal
+### Panoplie du Rempart de Cristal
 
-*Pièces : Broyeur Carien, Gantelets de Cristal Massif, Armure de Croûte Cristalline*
+<div class="set-pieces"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/carian_crusher.png" alt="Broyeur Carien" title="Broyeur Carien" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/heavy_crystal_gauntlets.png" alt="Gantelets de Cristal Massif" title="Gantelets de Cristal Massif" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/crystal_crust_armor.png" alt="Armure de Croûte Cristalline" title="Armure de Croûte Cristalline" loading="lazy"></span></div>
+
+*Broyeur Carien · Gantelets de Cristal Massif · Armure de Croûte Cristalline*
 
 - **2 pièces** — Impact Lourd : Force totale +15%.
 - **3 pièces** — Gravité Cristalline : Convertit 50% de votre Force totale en Armure.
 
 ### Tenue du Bourreau
 
-*Pièces : Grande Hache de Bourreau, Cagoule de Bourreau, Pendentif de la Guillotine*
+<div class="set-pieces"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/executioner_greataxe.png" alt="Grande Hache de Bourreau" title="Grande Hache de Bourreau" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/executioner_hood.png" alt="Cagoule de Bourreau" title="Cagoule de Bourreau" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/guillotine_pendant.png" alt="Pendentif de la Guillotine" title="Pendentif de la Guillotine" loading="lazy"></span></div>
+
+*Grande Hache de Bourreau · Cagoule de Bourreau · Pendentif de la Guillotine*
 
 - **2 pièces** — Sentence Capitale : Force totale +20% mais Armure totale -15%.
 - **3 pièces** — L'Heure Sombre : Chance de Critique +15% mais Vigueur totale -15%.
 
 ### Armure de la Sentinelle de l'Arbre
 
-*Pièces : Hallebarde de l'Arbre d'Or, Plastron de la Sentinelle, Talisman du Grand Bouclier*
+<div class="set-pieces"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/golden_tree_halberd.png" alt="Hallebarde de l'Arbre d'Or" title="Hallebarde de l'Arbre d'Or" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/golden_sentinel_armor.png" alt="Plastron de la Sentinelle" title="Plastron de la Sentinelle" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/sentinel_greatshield_talisman.png" alt="Talisman du Grand Bouclier" title="Talisman du Grand Bouclier" loading="lazy"></span></div>
+
+*Hallebarde de l'Arbre d'Or · Plastron de la Sentinelle · Talisman du Grand Bouclier*
 
 - **2 pièces** — Bénédiction de l'Arbre : Vigueur totale +20%.
 - **3 pièces** — Représailles Dorées : Convertit 15% de votre Vigueur totale en Armure
 
 ### Parure Astrale d'Ainsel
 
-*Pièces : Lance d'Eclat d'Ainsel, Carte Stellaire d'Ainsel, Robe de Soie d'Ainsel*
+<div class="set-pieces"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/ainsel_shard_spear.png" alt="Lance d'Éclat d'Ainsel" title="Lance d'Éclat d'Ainsel" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/ainsel_starmap.png" alt="Carte Stellaire d'Ainsel" title="Carte Stellaire d'Ainsel" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/ainsel_silk_robe.png" alt="Robe de Soie d'Ainsel" title="Robe de Soie d'Ainsel" loading="lazy"></span></div>
+
+*Lance d'Éclat d'Ainsel · Carte Stellaire d'Ainsel · Robe de Soie d'Ainsel*
 
 - **2 pièces** — Dextérité et Intelligence totales +10%.
 - **3 pièces** — Vos dégâts de zone gagnent 35% de votre Intelligence totale.
 
 ### Vestiges des Profondeurs-Racines
 
-*Pièces : Maillet Sépulcral, Cuirasse des Racines, Talisman d'Ecorce Princière*
+<div class="set-pieces"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/rootbound_maul.png" alt="Maillet Sépulcral" title="Maillet Sépulcral" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/rootbound_plate.png" alt="Cuirasse des Racines" title="Cuirasse des Racines" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/prince_bark_talisman.png" alt="Talisman d'Écorce Princière" title="Talisman d'Écorce Princière" loading="lazy"></span></div>
+
+*Maillet Sépulcral · Cuirasse des Racines · Talisman d'Écorce Princière*
 
 - **2 pièces** — Vigueur totale +15% et Armure totale +10%.
 - **3 pièces** — Convertit 20% de votre Armure totale en Force.
 
 ### Fleur de Putréfaction
 
-*Pièces : Lame Rotfleur, Cotte Rotfleur, Idole Rotfleur*
+<div class="set-pieces"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/rotbloom_blade.png" alt="Lame Rotfleur" title="Lame Rotfleur" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/rotbloom_mail.png" alt="Cotte Rotfleur" title="Cotte Rotfleur" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/rotbloom_idol.png" alt="Idole Rotfleur" title="Idole Rotfleur" loading="lazy"></span></div>
+
+*Lame Rotfleur · Cotte Rotfleur · Idole Rotfleur*
 
 - **2 pièces** — Vigueur totale +10% et les effets de statut durent plus longtemps.
 - **3 pièces** — Vos attaques ignorent 15% d'armure et gagnent 25 de pénétration fixe.
 
-### Verdict de l'Executeur dore
+### Verdict de l'Exécuteur doré
 
-*Pièces : Lame de l'Exécuteur doré, Manteau du verdict, Sceau du bourreau*
+<div class="set-pieces"><span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/altus_exec_blade.png" alt="Lame de l'Exécuteur doré" title="Lame de l'Exécuteur doré" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/altus_exec_cloak.png" alt="Manteau du verdict" title="Manteau du verdict" loading="lazy"></span><span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/altus_exec_sigil.png" alt="Sceau du bourreau" title="Sceau du bourreau" loading="lazy"></span></div>
 
-- **2 pièces** — Chance de critique +8% et penetration fixe +20.
-- **3 pièces** — Les executions gagnent 0.35x degats critiques et 10% de penetration.
+*Lame de l'Exécuteur doré · Manteau du verdict · Sceau du bourreau*
+
+- **2 pièces** — Chance de critique +8% et pénétration fixe +20.
+- **3 pièces** — Les exécutions gagnent 0.35x dégâts critiques et 10% de pénétration.
 
 ### Vestiges draconiques de Gelmir
 
-*Pièces : Crochet draconique de Gelmir, Peau draconique calcinée, Œil de dragon rougi*
+<div class="set-pieces"><span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/gelmir_dragon_fang.png" alt="Crochet draconique de Gelmir" title="Crochet draconique de Gelmir" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/gelmir_dragon_hide.png" alt="Peau draconique calcinée" title="Peau draconique calcinée" loading="lazy"></span><span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/gelmir_dragon_eye.png" alt="Œil de dragon rougi" title="Œil de dragon rougi" loading="lazy"></span></div>
 
-- **2 pièces** — Intelligence +12% et degats de zone +20.
-- **3 pièces** — La tempete draconique ajoute critique et gain de runes.
+*Crochet draconique de Gelmir · Peau draconique calcinée · Œil de dragon rougi*
+
+- **2 pièces** — Intelligence +12% et dégâts de zone +20.
+- **3 pièces** — La tempête draconique ajoute critique et gain de runes.
 
 ### Liturgie du revenant noir
 
-*Pièces : Encensoir noir d'Azula, Voile du revenant noir, Idole du crépuscule pourri*
+<div class="set-pieces"><span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/azula_black_censer.png" alt="Encensoir noir d'Azula" title="Encensoir noir d'Azula" loading="lazy"></span><span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/azula_black_veil.png" alt="Voile du revenant noir" title="Voile du revenant noir" loading="lazy"></span><span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/azula_black_idol.png" alt="Idole du crépuscule pourri" title="Idole du crépuscule pourri" loading="lazy"></span></div>
 
-- **2 pièces** — Resistances a la folie et a la putrefaction +3.
-- **3 pièces** — Penetration +10% et intelligence liee aux resistances sombres.
+*Encensoir noir d'Azula · Voile du revenant noir · Idole du crépuscule pourri*
 
-### Panoplie du colosse des arenes
+- **2 pièces** — Résistances à la folie et à la putréfaction +3.
+- **3 pièces** — Pénétration +10% et intelligence liée aux résistances sombres.
 
-*Pièces : Marteau du briseur de géants, Harnois des arènes gelées, Jeton du gladiateur indompté*
+### Panoplie du colosse des arènes
+
+<div class="set-pieces"><span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/giant_breaker_maul.png" alt="Marteau du briseur de géants" title="Marteau du briseur de géants" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/arena_colossus_plate.png" alt="Harnois des arènes gelées" title="Harnois des arènes gelées" loading="lazy"></span><span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/arena_colossus_token.png" alt="Jeton du gladiateur indompté" title="Jeton du gladiateur indompté" loading="lazy"></span></div>
+
+*Marteau du briseur de géants · Harnois des arènes gelées · Jeton du gladiateur indompté*
 
 - **2 pièces** — Armure +15% et vigueur +10%.
-- **3 pièces** — Convertit 30% de l'armure en force et reduit les degats de boss.
+- **3 pièces** — Convertit 30% de l'armure en force et réduit les dégâts de boss.
 
 ### Atours du Festival
 
-*Pièces : Faucille du celebrant, Atours du festival, Grelot affolant*
+<div class="set-pieces"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/celebrant_sickle.png" alt="Faucille du célébrant" title="Faucille du célébrant" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/festival_garb.png" alt="Atours du festival" title="Atours du festival" loading="lazy"></span><span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/madding_charm.png" alt="Grelot affolant" title="Grelot affolant" loading="lazy"></span></div>
 
-- **2 pièces** — Resistance a la Folie +6.
-- **3 pièces** — La Folie devient une ressource : +25% de Force, et vos cumuls de Folie ne vous etourdissent plus.
+*Faucille du célébrant · Atours du festival · Grelot affolant*
+
+- **2 pièces** — Résistance à la Folie +6.
+- **3 pièces** — La Folie devient une ressource : +25% de Force, et vos cumuls de Folie ne vous étourdissent plus.
 
 ### Panoplie de la Ronce
 
-*Pièces : Grande epee de la Ronce, Spallieres ombragees, Sceau d'epines*
+<div class="set-pieces"><span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/briar_greatsword.png" alt="Grande épée de la Ronce" title="Grande épée de la Ronce" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/shaded_pauldron.png" alt="Spallieres ombragées" title="Spallieres ombragées" loading="lazy"></span><span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/briar_thorn_seal.png" alt="Sceau d'épines" title="Sceau d'épines" loading="lazy"></span></div>
+
+*Grande épée de la Ronce · Spallieres ombragées · Sceau d'épines*
 
 - **2 pièces** — Armure +12%.
-- **3 pièces** — Represailles : 25% de l'Armure ajoutee a la Force.
+- **3 pièces** — Représailles : 25% de l'Armure ajoutée à la Force.
 
-### Livree du Manoir du Volcan
+### Livrée du Manoir du Volcan
 
-*Pièces : Fouet de magma, Sceau du contrat, Maille d'ecailles serpentines*
+<div class="set-pieces"><span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/magma_whip.png" alt="Fouet de magma" title="Fouet de magma" loading="lazy"></span><span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/manor_contract_seal.png" alt="Sceau du contrat" title="Sceau du contrat" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/serpent_scale_mail.png" alt="Maille d'écailles serpentines" title="Maille d'écailles serpentines" loading="lazy"></span></div>
+
+*Fouet de magma · Sceau du contrat · Maille d'écailles serpentines*
 
 - **2 pièces** — Gain de runes +20%.
-- **3 pièces** — Contrat complet : +45% de runes et degats de zone egaux a 60% de l'Intelligence.
+- **3 pièces** — Contrat complet : +45% de runes et dégâts de zone égaux à 60% de l'Intelligence.
 
-### Heritage du Blaspheme
+### Héritage du Blasphème
 
-*Pièces : Calice blasphematoire, Grande epee tueuse de dieux, Couronne du roi serpent*
+<div class="set-pieces"><span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/blasphemous_chalice.png" alt="Calice blasphématoire" title="Calice blasphématoire" loading="lazy"></span><span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/godslayer_greatsword.png" alt="Grande épée tueuse de dieux" title="Grande épée tueuse de dieux" loading="lazy"></span><span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/serpent_king_crown.png" alt="Couronne du roi serpent" title="Couronne du roi serpent" loading="lazy"></span></div>
+
+*Calice blasphématoire · Grande épée tueuse de dieux · Couronne du roi serpent*
 
 - **2 pièces** — Vigueur +12%.
 - **3 pièces** — Le sang vole nourrit : +20% de Vigueur et +20% de Force.
 
 ### Panoplie de la Tour Divine
 
-*Pièces : Hallebarde de gargouille, Anneau du sceau, Plates scellees*
+<div class="set-pieces"><span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/gargoyle_halberd.png" alt="Hallebarde de gargouille" title="Hallebarde de gargouille" loading="lazy"></span><span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/tower_seal_ring.png" alt="Anneau du sceau" title="Anneau du sceau" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/sealed_plate.png" alt="Plates scellées" title="Plates scellées" loading="lazy"></span></div>
+
+*Hallebarde de gargouille · Anneau du sceau · Plates scellées*
 
 - **2 pièces** — Armure +15%.
-- **3 pièces** — Sceau complet : +30% d'Armure et 20 de penetration fixe.
+- **3 pièces** — Sceau complet : +30% d'Armure et 20 de pénétration fixe.
 
-### Tenue de la Nuit eternelle
+### Tenue de la Nuit éternelle
 
-*Pièces : Lame dansante d'Eochaid, Manteau de nuit, Eclat de lumiere stellaire*
+<div class="set-pieces"><span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/eochaid_dancing_blade.png" alt="Lame dansante d'Eochaid" title="Lame dansante d'Eochaid" loading="lazy"></span><span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/night_cloak.png" alt="Manteau de nuit" title="Manteau de nuit" loading="lazy"></span><span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/starlight_shard.png" alt="Éclat de lumière stellaire" title="Éclat de lumière stellaire" loading="lazy"></span></div>
 
-- **2 pièces** — Dexterite +15%.
-- **3 pièces** — Une attaque supplementaire, et Dexterite +25%.
+*Lame dansante d'Eochaid · Manteau de nuit · Éclat de lumière stellaire*
+
+- **2 pièces** — Dextérité +15%.
+- **3 pièces** — Une attaque supplémentaire, et Dextérité +25%.
 
 ### Panoplie de Zamor
 
-*Pièces : Sabre de glace de Zamor, Plastron du briseur, Sceau de givre de Zamor*
+<div class="set-pieces"><span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/zamor_ice_curved.png" alt="Sabre de glace de Zamor" title="Sabre de glace de Zamor" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/giant_crusher_plate.png" alt="Plastron du briseur" title="Plastron du briseur" loading="lazy"></span><span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/zamor_ice_seal.png" alt="Sceau de givre de Zamor" title="Sceau de givre de Zamor" loading="lazy"></span></div>
 
-- **2 pièces** — Resistance au Gel +8.
-- **3 pièces** — Givre perpetuel : +30% de Force et 15 de penetration fixe.
+*Sabre de glace de Zamor · Plastron du briseur · Sceau de givre de Zamor*
+
+- **2 pièces** — Résistance au Gel +8.
+- **3 pièces** — Givre perpétuel : +30% de Force et 15 de pénétration fixe.
 
 ### Armure de la Purge
 
-*Pièces : Lance de la Purge, Bouclier au blason de l'Arbre Sacre, Talisman de floraison ecarlate*
+<div class="set-pieces"><span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/cleanrot_spear.png" alt="Lance de la Purge" title="Lance de la Purge" loading="lazy"></span><span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/haligtree_crest_shield.png" alt="Bouclier au blason de l'Arbre Sacré" title="Bouclier au blason de l'Arbre Sacré" loading="lazy"></span><span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/scarlet_bloom_charm.png" alt="Talisman de floraison écarlate" title="Talisman de floraison écarlate" loading="lazy"></span></div>
 
-- **2 pièces** — Resistance a la Putrefaction +10.
-- **3 pièces** — Immunite pratique a la Putrefaction, +20% de Dexterite et +20% d'Armure.
+*Lance de la Purge · Bouclier au blason de l'Arbre Sacré · Talisman de floraison écarlate*
 
-### Attirail de la Mort destinee
+- **2 pièces** — Résistance à la Putréfaction +10.
+- **3 pièces** — Immunité pratique à la Putréfaction, +20% de Dextérité et +20% d'Armure.
 
-*Pièces : Lame de la Mort destinee, Mantel de la bete noire, Rune de la Mort destinee*
+### Attirail de la Mort destinée
 
-- **2 pièces** — Penetration fixe +18.
-- **3 pièces** — La Mort destinee : +35% de Force et 10% de penetration en pourcentage.
+<div class="set-pieces"><span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/blade_of_destined_death.png" alt="Lame de la Mort destinée" title="Lame de la Mort destinée" loading="lazy"></span><span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/black_beast_mantle.png" alt="Mantel de la bête noire" title="Mantel de la bête noire" loading="lazy"></span><span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/destined_death_rune.png" alt="Rune de la Mort destinée" title="Rune de la Mort destinée" loading="lazy"></span></div>
+
+*Lame de la Mort destinée · Mantel de la bête noire · Rune de la Mort destinée*
+
+- **2 pièces** — Pénétration fixe +18.
+- **3 pièces** — La Mort destinée : +35% de Force et 10% de pénétration en pourcentage.
 
 ### Parure du Tout-Savant
 
-*Pièces : Grimoire d'Ofnir, Heaume du Tout-Savant, Sceau de la capitale cendreuse*
+<div class="set-pieces"><span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/ozz_grimoire.png" alt="Grimoire d'Ofnir" title="Grimoire d'Ofnir" loading="lazy"></span><span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/all_knowing_helm.png" alt="Heaume du Tout-Savant" title="Heaume du Tout-Savant" loading="lazy"></span><span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/ashen_capital_seal.png" alt="Sceau de la capitale cendreuse" title="Sceau de la capitale cendreuse" loading="lazy"></span></div>
+
+*Grimoire d'Ofnir · Heaume du Tout-Savant · Sceau de la capitale cendreuse*
 
 - **2 pièces** — Intelligence +18%.
-- **3 pièces** — Savoir total : +40% d'Intelligence et degats de zone egaux a 50% de celle-ci.
+- **3 pièces** — Savoir total : +40% d'Intelligence et dégâts de zone égaux à 50% de celle-ci.
 
 ### Ordre d'Or
 
-*Pièces : Marteau d'or de Radagon, Sceau de l'Ordre d'Or, Plastron du souvenir d'Elden*
+<div class="set-pieces"><span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/radagon_hammer.png" alt="Marteau d'or de Radagon" title="Marteau d'or de Radagon" loading="lazy"></span><span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/golden_order_seal.png" alt="Sceau de l'Ordre d'Or" title="Sceau de l'Ordre d'Or" loading="lazy"></span><span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/elden_remembrance_plate.png" alt="Plastron du souvenir d'Elden" title="Plastron du souvenir d'Elden" loading="lazy"></span></div>
+
+*Marteau d'or de Radagon · Sceau de l'Ordre d'Or · Plastron du souvenir d'Elden*
 
 - **2 pièces** — Vigueur et Intelligence +15%.
 - **3 pièces** — L'Ordre restaure : toutes les statistiques principales +25%.
 
-### Depouille bestiale
+### Dépouille bestiale
 
-*Pièces : Sanction bestiale, Charme de racine de mort, Cape en peau de bete*
+<div class="set-pieces"><span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/bestial_sanction.png" alt="Sanction bestiale" title="Sanction bestiale" loading="lazy"></span><span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/deathroot_charm.png" alt="Charme de racine de mort" title="Charme de racine de mort" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/beast_hide_cloak.png" alt="Cape en peau de bête" title="Cape en peau de bête" loading="lazy"></span></div>
+
+*Sanction bestiale · Charme de racine de mort · Cape en peau de bête*
 
 - **2 pièces** — Gain de runes +25%.
-- **3 pièces** — Offrande complete : +50% de runes et +20% de Dexterite.
+- **3 pièces** — Offrande complète : +50% de runes et +20% de Dextérité.
 
 ### Attirail de Jarburg
 
-*Pièces : Eclat de jarre guerriere, Couvercle de jarre, Porte-bonheur de Jarburg*
+<div class="set-pieces"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/warrior_jar_shard.png" alt="Éclat de jarre guerrière" title="Éclat de jarre guerrière" loading="lazy"></span><span class="cadre rar-commun"><img class="gi gi-item" src="/game/items/jar_lid_shield.png" alt="Couvercle de jarre" title="Couvercle de jarre" loading="lazy"></span><span class="cadre rar-legendaire"><img class="gi gi-item" src="/game/items/jar_luck_charm.png" alt="Porte-bonheur de Jarburg" title="Porte-bonheur de Jarburg" loading="lazy"></span></div>
+
+*Éclat de jarre guerrière · Couvercle de jarre · Porte-bonheur de Jarburg*
 
 - **2 pièces** — Gain de runes +35%.
-- **3 pièces** — Fragile mais riche : +80% de runes, Armure divisee par deux.
+- **3 pièces** — Fragile mais riche : +80% de runes, Armure divisée par deux.
 
-### Depouille du Dragon ancien
+### Dépouille du Dragon ancien
 
-*Pièces : Anneau de la glaive de Lansseax, Ecaille de dragon ancien, Hallebarde draconique ancienne*
+<div class="set-pieces"><span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/lansseax_glaive_ring.png" alt="Anneau de la glaive de Lansseax" title="Anneau de la glaive de Lansseax" loading="lazy"></span><span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/ancient_dragon_scale.png" alt="Écaille de dragon ancien" title="Écaille de dragon ancien" loading="lazy"></span><span class="cadre rar-relique"><img class="gi gi-item" src="/game/items/dragon_halberd_ancient.png" alt="Hallebarde draconique ancienne" title="Hallebarde draconique ancienne" loading="lazy"></span></div>
+
+*Anneau de la glaive de Lansseax · Écaille de dragon ancien · Hallebarde draconique ancienne*
 
 - **2 pièces** — Armure +18%.
-- **3 pièces** — Foudre rouge : +30% de Force, +30% d'Armure et degats de zone egaux a 30% de la Force.
+- **3 pièces** — Foudre rouge : +30% de Force, +30% d'Armure et dégâts de zone égaux à 30% de la Force.
 
 ### Bourse de l'Avare
 
-*Pièces : Lame de l'Avare, Cuirasse du Grippe-sou, Bourse plombee*
+<div class="set-pieces"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/miser_blade.png" alt="Lame de l'Avare" title="Lame de l'Avare" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/miser_plate.png" alt="Cuirasse du Grippe-sou" title="Cuirasse du Grippe-sou" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/leaded_purse.png" alt="Bourse plombée" title="Bourse plombée" loading="lazy"></span></div>
 
-- **2 pièces** — +10% de runes gagnees.
-- **3 pièces** — Absolution du Grippe-sou : une fois par expedition, si vous alliez mourir, la moitie de vos runes portees vous sauve la vie a la place.
+*Lame de l'Avare · Cuirasse du Grippe-sou · Bourse plombée*
+
+- **2 pièces** — +10% de runes gagnées.
+- **3 pièces** — Absolution du Grippe-sou : une fois par expédition, si vous alliez mourir, la moitié de vos runes portées vous sauve la vie à la place.
 
 ### Charognard toxique
 
-*Pièces : Faux du Charognard, Cuirasse pestilentielle, Amulette de la peste*
+<div class="set-pieces"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/carrion_scythe.png" alt="Faux du Charognard" title="Faux du Charognard" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/plague_hide_armor.png" alt="Cuirasse pestilentielle" title="Cuirasse pestilentielle" loading="lazy"></span><span class="cadre rar-rare"><img class="gi gi-item" src="/game/items/plague_amulet.png" alt="Amulette de la peste" title="Amulette de la peste" loading="lazy"></span></div>
+
+*Faux du Charognard · Cuirasse pestilentielle · Amulette de la peste*
 
 - **2 pièces** — Intelligence +15%.
 - **3 pièces** — La Toxine explose des 6 cumuls au lieu de 8.
-
-## Catalogue complet
-
-| Objet | Type | Rareté | Description du jeu | ID |
-| --- | --- | --- | --- | --- |
-| Aiguille à coudre des Doigts | Accessoire | rare | Dextérité +12% (+1% / Niv). Infection Croisée : Si vous frappez un ennemi qui saigne, vous lui appliquez du poison du même nombre que de saignement. | `finger_stitcher_needle` |
-| Amulette de la peste | Accessoire | rare | Convertit 35% de votre Intelligence en Dégâts de zone (+2% / Niv). +8 Résistance Poison : de quoi manier la charogne sans trop s'y salir. | `plague_amulet` |
-| Amulette de la Tourbière | Accessoire | rare | Vigueur +20%. La pression du marais renforce vos coups : chaque points de Vigueur de base ajoute 0.25 à votre Pénétration d'Armure Fixe. (+0.05 / Niv) pour un maximum de 30 | `bog_amulet` |
-| Anneau d'Érudit | Accessoire | commun | +5 Intelligence (+1 / Niv) | `scholars_ring` |
-| Anneau de la glaive de Lansseax | Accessoire | relique | La foudre rouge suit vos coups. Convertit 22% de votre Force en Dégâts de zone (+2% / Niv). | `lansseax_glaive_ring` |
-| Anneau du sceau | Accessoire | legendaire | Scelle vos plaies : +12% (+1% / Niv) de Vigueur effective, mais les soins recus sont reduits de moitie. | `tower_seal_ring` |
-| Arc de Corne de Disciple | Accessoire | rare | Dex +15%. Tir de Précision : Chaque tranche de 10 Dex de base offre +2% (+0.5% / Niv) de chance d'ÉTOURDIR l'ennemi (max 50%). | `horn_bow_talisman` |
-| Bottes de Cuir | Accessoire | commun | +1 Dextérité / Niv. Chaque point de dextérité de base vous procure également 1 de vigueur (max 15) | `leather_boots` |
-| Bourse plombee | Accessoire | rare | Exclusif aux contrats. Amplifie Force et Armure de 2% par tranche de 5 000 runes portees, jusqu'a 20 tranches (+40% max). Absolution du Grippe-sou (panoplie complete) : une fois par expedition, si vous alliez mourir, la moitie de vos runes portees vous sauve la vie a la place. | `leaded_purse` |
-| Calice blasphematoire | Accessoire | relique | +12% de Vigueur de base (+2,5% / Niv). Vol de vie : chaque coup porte vous rend 1% (+0.1% / Niv) de vos points de vie maximum. | `blasphemous_chalice` |
-| Carte Stellaire d'Ainsel | Accessoire | rare | Intelligence +18%. Chaque tranche de 10 Intelligence investie ajoute 3 Dégâts de zone (+1 / Niv). Un ennemi gelé subit aussi 1 Brûlure. | `ainsel_starmap` |
-| Charme de racine de mort | Accessoire | legendaire | Gurranq recompense ceux qui lui rapportent : +30% de runes. | `deathroot_charm` |
-| Clause non Signee | Accessoire | rare | Exclusif aux contrats. Convertit 48% de votre Intelligence en degats de zone. | `unsigned_clause` |
-| Cœur de Dragon Brûlé | Accessoire | rare | Le coeur de dragon pompe votre vigueur -0.8 / Niveau. Si vous touchez un ennemi brulé, vous vous soignez de 10PV / Niveau | `burned_dragon_hearth` |
-| Cœur de Dragon d'Éclat | Accessoire | legendaire | La faim de Smarag : Convertit 100% de votre Intelligence de base en Force. Cependant, la magie pèse sur votre corps : -35% Vigueur. | `glintstone_dragon_heart` |
-| Cœur de Dragon Putréfié | Accessoire | rare | Vos attaques ont 40% de chance d'infliger 3 Putréfactions. Augmente vos dégâts de 20% contre les ennemis infectés. | `rotten_dragon_heart` |
-| Corne de l'Esprit Ancestral | Accessoire | rare | Vigueur +15%. Chant de Vie : Tant que l'ennemi est ÉTOURDI, chaque coup vous soigne de 2% de vos PV Max. | `ancestral_spirit_horn` |
-| Corne de la Renaissance Ancestrale | Accessoire | rare | Tier 5. Force et Intelligence +15%. Harmonie Primordiale : Augmente votre Force de 1% pour chaque point d'Intelligence de base. Cycle de Vie : Une fois par donjon, si vos PV tombent sous 5%, vos PV sont restaurés à 25% de vos PV Max. | `ancestral_renaissance_horn` |
-| Eclat de lumiere stellaire | Accessoire | legendaire | +14% d'Intelligence de base (+2,5% / Niv). La lumiere des astres porte les sorts. | `starlight_shard` |
-| Entraves de Margit | Accessoire | commun | Vous gagnez 8% de chance d'étourdir l'ennemi. +1% de force par niveau | `margit_shackle` |
-| Fragment de Runes | Accessoire | commun | C'est très joli, mais pas très utile : +1 Intelligence. | `rune_fragment` |
-| Gantelet du Troll de Caria | Accessoire | legendaire | Force +10% (+1% / Niv). Force de Frappe : Frapper un ennemi étourdi (STUN) propage 100% de vos dégâts à tous les autres ennemis du groupe. | `carian_troll_gauntlet` |
-| Gantelets de Cristal Massif | Accessoire | rare | Force +10%. Vous avez 20% de chance de vous appliquer 1 épine (+0.5 durée / Niveau). | `heavy_crystal_gauntlets` |
-| Gantelets de Mailles Noires | Accessoire | rare | Dextérité +10%. Vos coups critiques sont plus brutaux (+0.1x Deg. Crit. / Niv). | `black_knife_gauntlets` |
-| Graine de Vermillon | Accessoire | rare | Requiert 42 de Vigueur. +10% Vigueur (+1% / Niv). Vous soigne de 1% de vos PV Max à chaque coup porté. | `vermilion_seed` |
-| Grelot affolant | Accessoire | legendaire | Se nourrit de la Folie de votre proie : +2 de Force par cumul porte par votre cible (+1 tous les 3 Niv). | `madding_charm` |
-| Idole du crépuscule pourri | Accessoire | relique | Par affliction active sur vous parmi Poison, Putréfaction, Gel et Étourdissement : +6 Intelligence (+1 / Niv) et +4% Pénétration, cette pénétration plafonnant à 20%. | `azula_black_idol` |
-| Idole Rotfleur | Accessoire | rare | +8% Chance de Critique (+0,4% / Niv). Chaque affliction présente sur la cible donne +4 Pénétration fixe. Sous 20% de vos PV, vous gagnez Épines pendant 2 tours. | `rotbloom_idol` |
-| Insigne de l'Épée Ailée | Accessoire | rare | Dextérité +10%. Augmente vos Dégâts Critiques de 0.1x pour chaque tranche de 10 points de Dextérité de BASE. (+0.02x / Niv) | `winged_sword_insignia` |
-| Jeton de la Veuve | Accessoire | rare | Exclusif aux contrats. Vigueur +12%. Soins recus +52%. | `widows_token` |
-| Jeton du gladiateur indompté | Accessoire | legendaire | Convertit 13% de votre Armure en Force (+1% / Niv). | `arena_colossus_token` |
-| Lune de Nokstella | Accessoire | rare | Chaque tranche de 10 points d'Int de BASE augmente vos Dégâts de Zone (Splash) de 1 dégât et vos dégâts Splash sont augmentés de 15%. (+2% / Niv) | `moon_of_nokstella` |
-| Manche Forgée | Accessoire | rare | Vous convertissez -15% de Dex et de Force en dégats de zone. Chaque niveau du Manche forgé multiplie le gain de 20% | `forged_grip` |
-| Marque de l'Huissier | Accessoire | rare | Exclusif aux contrats. Penetration d'armure +28. Chaque coup a 43% de chance d'appliquer 2 cumuls de Folie. | `bailiffs_brand` |
-| Masque de Pierre d'Éclat de Karolos | Accessoire | rare | Intelligence +15%. Augmente votre armure de 2% par Niveau. 40% de chance d'infliger brûlure. | `karolos_mask` |
-| Médaillon d'Ambre | Accessoire | commun | Vigueur  +1 par Niv | `crimson_amber` |
-| Œil de dragon rougi | Accessoire | relique | +5,5% Chance de Critique (+0,5% / Niv). Convertit 24% de votre Intelligence en Dégâts de zone (+2% / Niv). | `gelmir_dragon_eye` |
-| Pendentif de la Guillotine | Accessoire | rare | Force +10%. Sous 30% des PV de l'ennemi, +36% de Chance de Critique (+1% / Niv). | `guillotine_pendant` |
-| Pendentif de Lumière Stellaire | Accessoire | rare | Int +20%. Gelure Astrale : Frapper un ennemi ÉTOURDI applique instantanément 5 charges de GELURE. | `starlight_pendant` |
-| Pendentif de Troll | Accessoire | commun | Intelligence +5 et 45% de chance d'appliquer 3 poison. Si vous avez 20 Intelligence de base, vous gagnez en précision : +1% Chance Crit par tranche de 10 Int de base. (+0.5% / Niv) | `troll_necklace` |
-| Plume de Faucon de Tempête | Accessoire | legendaire | Vents de tempête : +2% Str, Dex et Int par Niveau. +25% dégâts contre les 'Greffés'. | `stormhawk_feather` |
-| Porte-bonheur de Jarburg | Accessoire | legendaire | Les jarres sont généreuses : +43% de runes gagnées (+3% / Niv). | `jar_luck_charm` |
-| Registre des Dettes | Accessoire | rare | Exclusif aux contrats. +43% de gain de runes. Dette exigee : votre armure est reduite de 8%. | `ledger_of_debts` |
-| Rosée Céleste Bénie | Accessoire | legendaire | Tier 5. Vigueur +20%. +2% de Force par niveau. Absolution : Une fois par combat, si vos PV tombent sous 30%, tous vos effets de statut négatifs sont purifiés et vous gagnez +50 d'Armure pour 3 tours. | `celestial_dew_talisman` |
-| Rune de la Mort destinee | Accessoire | relique | +18% de Force de base (+2,5% / Niv). Chaque coup ajoute 2 cumuls de Fleau mortel, en plus de ceux de votre arme. | `destined_death_rune` |
-| Rune Majeure de Godrick | Accessoire | legendaire | Une rune restaurant le pouvoir de la lignée dorée. +15% d'intelligence (+1.5% / Niv). Vous donne 10% d'étourdire l'ennemi pendant 1 tour (+1 de durée quand la rune atteint le niveau 10) | `godrick_great_rune` |
-| Sceau d'epines | Accessoire | legendaire | Convertit votre armure en represailles : +1 de Force par 10 d'armure, et jusqu'a 1 par 8 au niveau maximum. | `briar_thorn_seal` |
-| Sceau de givre de Zamor | Accessoire | legendaire | +11% de Force de base (+1,5% / Niv) et +6 resistance au Gel (+1 / Niv) : tenir dans le froid et frapper dedans. 18% de chance d'infliger 2 Gelure au contact. | `zamor_ice_seal` |
-| Sceau de l'Ordre d'Or | Accessoire | relique | Répartit la Vigueur dans l'Intelligence, et l'inverse. Convertit 20% de votre Vigueur en Intelligence, puis 10%% de l'Intelligence obtenue en Vigueur (+2% et +1% / Niv). | `golden_order_seal` |
-| Sceau de la capitale cendreuse | Accessoire | relique | +26 Armure (+4 / Niv) et +14% d'Intelligence de base (+1,5% / Niv) : de quoi compenser la cendre qui ronge les plaques. Chaque tranche de 20 Intelligence effective amplifie vos dégâts de zone de 2%. | `ashen_capital_seal` |
-| Sceau du bourreau | Accessoire | legendaire | Critique +8%. Les ennemis saignants prennent une exécution supplémentaire. | `altus_exec_sigil` |
-| Sceau du contrat | Accessoire | legendaire | Le Manoir paie a la tete : +25% de runes, mais votre armure baisse de 10%. | `manor_contract_seal` |
-| Sceau du Pacte | Accessoire | rare | Exclusif aux contrats. Force +12%. Penetration d'armure +42. | `seal_of_the_pact` |
-| Sceau Meurtri de Radagon | Accessoire | rare | Vous gagnez un peu de points dans toutes les stats +5% (+1%/Niv) mais perdez 20 d'armure | `radagon_scarseal` |
-| Sceau nécromantique | Accessoire | relique | +15% d'Intelligence de base (+1,5% / Niv). Vos tics de Poison infligés vous rendent 30% de leurs dégâts en PV (+2% / Niv). | `necromancer_seal` |
-| Talisman d'Ecorce Princière | Accessoire | rare | Vigueur +15%. Chaque tranche de 100 Armure soigne 1,1% de vos PV max à chaque coup porté (+0,1% / Niv). | `prince_bark_talisman` |
-| Talisman de corruption rituelle | Accessoire | relique | Vos Résistances Poison, Gel, Folie et Putréfaction cumulées donnent 1,1% de Pénétration (+0,1% / Niv) et 0,44% de Chance de Critique (+0,04% / Niv) par point, plafonnés à 25% et 12%. | `talisman_blackrot` |
-| Talisman de floraison ecarlate | Accessoire | relique | +15% d'Intelligence de base (+2,5% / Niv), +4 Résistance Putréfaction (+1 tous les 2 / Niv). | `scarlet_bloom_charm` |
-| Talisman de posture de duelliste | Accessoire | legendaire | +34 Armure (+4 / Niv). +5,5% de réduction des dégâts de boss (+0,5% / Niv). Convertit 8,4% de votre Armure en Force (+0,4% / Niv). | `talisman_posture` |
-| Talisman de Résilience Lunaire | Accessoire | rare | Vigueur +15% (+2% / Niv). Armure de Souffrance : Gagnez +20 d'Armure pour chaque effet de statut négatif DIFFERENTS qui vous affecte actuellement. | `lunar_resilience_talisman` |
-| Talisman de tempête draconique | Accessoire | legendaire | +16 Dégâts de zone (+6 / Niv). +6% d'Intelligence de base (+1% / Niv). | `talisman_storm_dragon` |
-| Talisman du couperet final | Accessoire | legendaire | +6,6% Chance de Critique (+0,6% / Niv). +14% Dégâts Critiques (+2% / Niv). | `talisman_execution` |
-| Talisman du Grand Bouclier | Accessoire | rare | Vigueur +10% (+1% / Niv). La sève de l'Arbre coule en vous : si vous avez le statut 'Épines', vous récupérez 5 PV (+2 / Niv) au début du tour. | `sentinel_greatshield_talisman` |
-| Talisman du veilleur de sentier | Accessoire | rare | +9% de runes gagnées (+1% / Niv). | `talisman_wayfarer` |
-| Bâton d'Éclat de l'Académie | Arme | rare | Intelligence +15%. Vos sorts ignorent 20% de l'armure (+1% / Niv). Ajoute 20% de l'Int à la Force. (+1% / Niv) | `academy_glintstone_staff` |
-| Bâton de l'Astronome | Arme | commun | Convertit 20% de l'Intelligence en Force et en Dégâts de zone bonus. (+2% par Niv). +4 Intelligence (+1 / Niv) | `astronomer_staff` |
-| Bâton de la Reine | Arme | rare | Vous convertissez 50% (+2% par Niveau) de votre intelligence par Niveau en force. +10% d'intelligence | `queen_staff` |
-| Bâton de Pierre d'Éclat Carien | Arme | rare | Int +15%. +60% de votre intelligenc en force. Vous drainez la vie des ennemis. Vous soigne de 10% de votre Intelligence totale à chaque coup. (+3% / Niveau). | `carian_glintstone_staff` |
-| Bref de Ruine | Arme | rare | Exclusif aux contrats. Intelligence +20%. Sentence : chaque coup a 43% de chance d'appliquer 3 cumuls de Fleau mortel. | `writ_of_ruin` |
-| Broyeur Carien | Arme | rare | Force +15%. Ignore 20% de l'armure ennemie. (+1% / Niv) | `carian_crusher` |
-| Cimeterre de Marionnette | Arme | rare | Dextérité +10%. Vous convertissez 38% de votre Dextérité de base en Force. Chaque coup a 25% de chance de déclencher une attaque supplémentaire immédiate. (+1% / Niv) | `marionette_scimitar` |
-| Croc de Limier | Arme | commun | +5 Dextérité (+1 / Niv). Convertit 24% (+1% / Niveau) de la Dextérité de base en force bonus. 40% chance d'appliquer 3 saignements | `bloodhound_fang` |
-| Croc du Verdict | Arme | rare | Exclusif aux contrats. Force +10%. Chaque coup applique 2 Saignements et a 38% de chance d'ajouter la Putrefaction. | `verdict_fang` |
-| Crochet draconique de Gelmir | Arme | legendaire | +14% de Force de base (+1,5% / Niv). +8% d'Intelligence de base (+1% / Niv). 23% de chance d'infliger 2 Brûlure (+1% / Niv). | `gelmir_dragon_fang` |
-| Dague Affûtée | Arme | commun | +5 de Force. Dextérité +15%. Convertit 28% (+1% / Niv) de la Dex de base en Force. +10% Chance de Critique (+2% / Niv). | `keen_dagger` |
-| Dague Enflamée de Nokron | Arme | legendaire | Tier 5. Dextérité +20%. Convertit 55% (+2% / Niv) de votre Dextérité en Force. Dague Enflamée : Chaque coup a 30% (+2% / Niv) de chance d'infliger 2 Brûlures et 1 Saignement. | `nokron_flame_dagger` |
-| Eclat de jarre guerriere | Arme | rare | +29% de Force de base (+3% / Niv). Se brise a l'impact : degats eleves, mais votre armure est reduite de 15%. | `warrior_jar_shard` |
-| Encensoir noir d'Azula | Arme | relique | +9% d'Intelligence de base (+1% / Niv). +3,5% Chance de Critique (+0,5% / Niv). 19% de chance d'infliger 2 Putréfaction (+1% / Niv). | `azula_black_censer` |
-| Épée Brûlante | Arme | rare | +3,5% de Force et +2% d'Armure par niveau, des le niveau 1. 30% de chance d'infliger 2 Brûlure. | `burn_sword` |
-| Épée Courbe de Zamor | Arme | rare | Requiert 15 de Force et 18 de Dextérité investies. +1% de Force et +2% de Dextérité par niveau, des le niveau 1. Convertit 2,5% par niveau de votre Dextérité investie en Force. 25% de chance d'infliger 3 Gelure. | `zamor_curved_sword` |
-| Épée en Fer | Arme | commun | +5 Force (+ 0.5 / Niv) | `iron_sword` |
-| Espadon du Fléau des Astres | Arme | rare | Force +25%. La gravité renforce vos coups : ajoute 50% de votre Armure totale à votre Force. (+5% / Niv) | `starscourge_greatsword` |
-| Faucille | Arme | commun | Une lame rapide. Ajoute 30% (+2%/Niv) de votre Intelligence à votre Force. Inflige 2 Poison (1% PV Max + 50% Int). +5 d'Intelligence | `kama` |
-| Faucille d'Éclat de Loretta | Arme | legendaire | Intelligence +15%. Convertit 70% de l'Int en Force. Fracassement : Vos attaques contre un ennemi déjà gelé ignorent 50% de son Armure. 40% de chance d'appliquer 2 Gelures. | `loretta_glintstone_sickle` |
-| Faucille du celebrant | Arme | rare | Chaque victime alimente la fête. +27% de Force de base (+3% / Niv), +11% de Dextérité de base (+1,5% / Niv). 22% de chance d'infliger 2 Folie (+2% / Niv) ; la Folie explose au huitième cumul. | `celebrant_sickle` |
-| Faux du Charognard | Arme | rare | Intelligence +18% (+1% / Niv). 45% de chance d'infliger 3 Poison (+2% / Niv). Chaque tic de Poison inflige laisse un cumul de Toxine, qui explose au seuil. | `carrion_scythe` |
-| Fouet de magma | Arme | legendaire | Frappe le groupe entier. +33% de Force de base (+4% / Niv). Convertit 44% de votre Intelligence en Dégâts de zone (+4% / Niv). 27% de chance d'infliger 3 Brûlure (+2% / Niv). | `magma_whip` |
-| Gourdin Lourd | Arme | commun | +5 de Force. Transforme 42% de votre vigueur de base en Force (+1% / Niv). Réduit la Dextérité de 10%. | `heavy_club` |
-| Grand Marteau des Marais | Arme | rare | Vigueur +15%. Ajoute 20% de votre Vigueur à votre Force. (+2% / Niv). 8% de chance d'étourdissement | `marsh_great_hammer` |
-| Grande Épée de Chevalier | Arme | commun | +5 Force, -10% Vigueur, +15% Force (+1.5% Force/ Niv) | `knight_greatsword` |
-| Grande epee de la Ronce | Arme | legendaire | Les barbes restent dans la plaie. +29% de Force de base (+3% / Niv), +9 Armure (+1 / Niv). 27% de chance d'infliger Épines pendant 3 tours (+2% / Niv). | `briar_greatsword` |
-| Grande Épée Forgée | Arme | rare | Requiert 30 de Force et 10 de Dextérité de base. +15% de Force (+2% / Niv). 15% de chance d'appliquer saignement (+1 stack / Niveau). Une vraie épée de guerrier sans servelle : perdez 5 d'intelligence et de vigueur | `grafted_blade_greatsword` |
-| Grande epee tueuse de dieux | Arme | relique | Sa flamme noire s'accroche à la plaie. +33% de Force de base (+4% / Niv). 32% de chance d'infliger 4 Brûlure (+2% / Niv). | `godslayer_greatsword` |
-| Grande Hache de Bourreau | Arme | rare | Force +20% (+2% / Niv). Vos critiques infligent 0.5x dégâts supplémentaires mais votre Armure baisse de 20. | `executioner_greataxe` |
-| Grande Hache Putréfiée | Arme | rare | Requiert 30 de Vigueur.Force +15%. Ajoute 10% de votre Vigueur à votre Force. (+2% / Niveau). 20% de chance d'appliquer 2 putréfactions | `rotten_greataxe` |
-| Grimoire d'Ofnir | Arme | relique | Arme de savoir. +27% d'Intelligence de base (+3% / Niv), +14% de Force de base (+1,5% / Niv). Convertit 33% de votre Intelligence en Dégâts de zone (+3% / Niv). | `ozz_grimoire` |
-| Hache d'Os des Anciens | Arme | rare | Force +20% (+2% / Niv). Poids Ancestral : Si votre Armure est > à l'ennemi, les Critiques peuvent doubler la durée du STUN en cours. | `ancient_bone_axe` |
-| Hache de Godrick | Arme | rare | Requiert 30 de Force de base. Inflige d'énormes dégâts de zone (50% de la Force). +20% Force (+2% / Niv). | `godrick_axe` |
-| Hachette de Givre | Arme | rare | Dextérité +15%. Vos attaques ignorent 10% de l'armure adverse (+1% / Niveau). Applique 2 Gelures (35% chance). | `icerind_hatchet` |
-| Hallebarde de gargouille | Arme | legendaire | Longue portée. +30% de Force de base (+3% / Niv), +10 Pénétration fixe d'armure (+2 / Niv). | `gargoyle_halberd` |
-| Hallebarde de l'Arbre d'Or | Arme | rare | Vigueur +15%. Convertissez 15% (+2%/Niv) de votre Vigueur en Force. 40% de chance d'activer 'Épines' (15% dégâts renvoyés + 0.5x Vigueur) pendant 2 tours. | `golden_tree_halberd` |
-| Hallebarde draconique ancienne | Arme | relique | Trop longue pour un humain. On s'y fait. +41% de Force de base (+4,5% / Niv), +12 Pénétration fixe d'armure (+2 / Niv). Convertit 15% de sa Force de base en Dégâts de zone : la foudre saute deja a l'impact. | `dragon_halberd_ancient` |
-| Lame dansante d'Eochaid | Arme | relique | Elle frappe seule : +1 attaque par tour, garantie. +26% de Force de base (+3% / Niv), +12% de Dextérité de base (+2,5% / Niv). 15,5% de chance d'infliger 2 Sommeil (+1,5% / Niv). | `eochaid_dancing_blade` |
-| Lame de l'Avare | Arme | rare | Exclusif aux contrats. Convertit vos runes portees en Force : +1 par tranche de 4 000 runes portees, jusqu'a 30 tranches (+120 Force max). | `miser_blade` |
-| Lame de l'Exécuteur doré | Arme | legendaire | +18% de Force de base (+1,5% / Niv). Convertit 45% de vos chances de critique en dégâts critiques. Accentue les finishers. | `altus_exec_blade` |
-| Lame de la Mort destinee | Arme | relique | La seule arme qui applique le Fléau mortel. +36% de Force de base (+4% / Niv), +14 Pénétration fixe d'armure (+2 / Niv). 28% de chance d'infliger 2 Fléau mortel (+2% / Niv) ; au douzième cumul, la cible perd 12% de ses PV maximum. | `blade_of_destined_death` |
-| Lame du Serment | Arme | rare | Exclusif aux contrats. Force +18%. Serment : tant qu'un contrat est en cours, Force +8% (commune), +18% (rare) ou +30% (legendaire). | `oath_blade` |
-| Lame Rotfleur | Arme | rare | Force +12%, Dextérité +12% (+0,5% chacune / Niv). 35% de chance d'infliger 2 Putréfaction. +10% de dégâts contre une cible déjà affectée par Putréfaction, Poison ou Saignement. | `rotbloom_blade` |
-| Lames Jumelles | Arme | rare | Requiert 20 de dextérité et 10% de chance de Crit de base pour être utilisé. Attaque 2 fois, 35% (+1% / Niveau) de chance d'appliquer 3 saignements. Vous gagnez 20% (+1% / Niv) de votre Dextérité de base en Force. | `twin_blade` |
-| Lance d'Eclat d'Ainsel | Arme | rare | Dex +12%, Int +12%. Convertit 26% (+2% / niv) de votre Dexterité de base en Force et applique 2 Gelures sur critique. | `ainsel_shard_spear` |
-| Lance de la Purge | Arme | relique | +30% de Force de base (+3% / Niv), +11% de Dextérité de base (+1,5% / Niv). 34% de chance d'infliger 3 Putréfaction (+2% / Niv). | `cleanrot_spear` |
-| Maillet Sépulcral | Arme | rare | Force +18%. Convertit 18% (+2% / niv) de la Vigueur totale en Force. Si vous avez des Épines, gagne +10% dégâts. | `rootbound_maul` |
-| Marteau d'or de Radagon | Arme | relique | Le poids de l'Ordre entier, tenu à une main. +41% de Force de base (+4% / Niv), +16 Pénétration fixe d'armure (+2 / Niv). 26% de chance d'étourdir 1 tour (+2% / Niv). | `radagon_hammer` |
-| Marteau de Margit | Arme | rare | Requiert 20 Dextérité de base pour être utilisé. Donne +20% de Force , Convertit +50% de la Dextérité de base en Dégats de zone. Convertit 15% (+2% / Niveau) de la Dextérité de base en Force. (+10% de chance d'étourdir l'ennemi pendant 2 tours.) | `margit_hammer` |
-| Marteau du briseur de géants | Arme | legendaire | +17% de Force de base (+2,5% / Niv). +15 Armure (+3 / Niv). Arme lourde : vous perdez une attaque par tour, sans jamais descendre sous une attaque. | `giant_breaker_maul` |
-| Pavois de la Veille | Arme | rare | Exclusif aux contrats. +114 Armure. Convertit 28% de votre Armure en Force. | `vigil_greatshield` |
-| poings | Arme | commun | +5 Force | `fists` |
-| Sabre de glace de Zamor | Arme | legendaire | +29% de Force de base (+3% / Niv), +9% de Dextérité de base (+1% / Niv). 32% de chance d'infliger 2 Gelure (+2% / Niv), qui se cumulent. | `zamor_ice_curved` |
-| Sanction bestiale | Arme | legendaire | Griffe de pierre. +30% de Force de base (+3% / Niv), +24% de Dextérité de base (+3% / Niv). 30% de chance d'infliger 2 Saignement (+2% / Niv), qui se cumulent. | `bestial_sanction` |
-| Tranchant du Traqueur | Arme | rare | Exclusif aux contrats. Dexterite +20%. Chance critique +17%. | `hunters_edge` |
-| Armure de Cavalier de la Nuit | Armure | rare | Requiert 40 de vigueur de base pour être utilisé. +10% de Force (+1% par Niveau)  et réduit les dégâts subis en augmentant l'Armure de 15 (+2 / Niv). Et donne 15% de chance d'appliquer 2 saignements | `night_cavalry_armor` |
-| Armure de Chevalier Carien | Armure | rare | Vigueur +25%. Ajoute 20% de votre Intelligence totale à votre Armure physique. (+2% / Niv) | `carian_knight_armor` |
-| Armure de Chevalier de Godrick | Armure | rare | Requiert 25 de Vigueur de base. Augmente l'Armure de 20 (+3 / Niv) et la Force de 10% (+1% / Niv). Réduis de 1 les charges de Feu au début de votre tour | `godrick_knight_armor` |
-| Armure de Croûte Cristalline | Armure | rare | Force +10%. Votre armure est si dense qu'elle augmente votre Force totale de 5% si vous avez plus de 150 d'Armure. (+1% / Niv) | `crystal_crust_armor` |
-| Armure de Ronce | Armure | commun | +1 Vigueur /Niv, -25% de force. Votre armure vous donne épine constament. | `briar_armor` |
-| Armure du Lion de Radahn | Armure | rare | Force +15%. Immunité partielle : Réduit de 2 les charges de Putréfaction et de Saignement au début du tour. | `radahn_lion_armor` |
-| Atours du festival | Armure | rare | Cousus pour danser, pas pour encaisser. +24 Armure (+2 / Niv), +8% de Dextérité de base (+1,5% / Niv), +4 Résistance Folie (+1 tous les 2 / Niv). Chaque tranche de 15 Dextérité de base ajoute 1% (+0,2% / Niv) d'esquive. | `festival_garb` |
-| Boluses Styptiques | Armure | commun | +5 d'armure (+1 / Niv)Réduit de moitié les charges de Saignement au début de votre tour. | `styptic_boluses` |
-| Bouclier au blason de l'Arbre Sacre | Armure | relique | La seule armure qui tienne sous une pluie de spores. +57 Armure (+5 / Niv), +9 Résistance Putréfaction (+1 / Niv). Chaque point de Résistance Putréfaction ajoute 2 d'Armure : la carapace se nourrit de ce qu'elle repousse. | `haligtree_crest_shield` |
-| Cagoule de Bourreau | Armure | rare | Chance de Critique +10% (+1% / Niv). Vigueur -10% : Le poids de la culpabilité affaiblit le corps. | `executioner_hood` |
-| Cape du Chasseur | Armure | rare | Requiert 10 Dex. +5% Armure (+0.5% / Niv). Chaque tranche de 10 Dex de base offre +3% Chance Crit. | `hunter_cap` |
-| Cape en peau de bete | Armure | rare | Encore chaude. +31 Armure (+3 / Niv), +14% de Vigueur de base (+1,5% / Niv). Chaque tranche de 20 Vigueur de base ajoute 1% de runes gagnées : Gurranq paie aussi l'endurance. | `beast_hide_cloak` |
-| Carapace Cristalline | Armure | rare | Intelligence +15%. Chaque tranche de 10 points d'Intelligence de BASE augmente votre Armure de 5%. (+1% / Niv) | `crystal_shell_mail` |
-| Casque de Citrouille | Armure | rare | Réduit les dégâts subis en augmentant l'Armure de 15 (+5 / Niv). Cependant, votre vision est réduite : -15% de Chance de Critique. Vous empêche d'être étourdi pendant 1 tour | `pumkin_helm` |
-| Cotte Rotfleur | Armure | rare | Vigueur +12%, +24 Armure (+3 Armure / Niv). Chaque tour, 20% de chance de retirer 1 charge de Putréfaction, Poison, Saignement ou Brûlure. | `rotbloom_mail` |
-| Couronne du roi serpent | Armure | legendaire | Ce qui reste de Rykard tient encore dessus. +39 Armure (+3 / Niv), +9% de Vigueur de base (+1,5% / Niv). En encaissant un coup, regagnez 1,5% (+0,1% / Niv) de vos PV maximum : le serpent boit aussi votre sang. | `serpent_king_crown` |
-| Couvercle de jarre | Armure | commun | Ça ferme. C'est déjà ça. +23 Armure (+3 / Niv). | `jar_lid_shield` |
-| Cuirasse des Racines | Armure | rare | Armure +35 (+5 / niv). Réduit de 1 les charges de Saignement et de Brûlure au début du tour. | `rootbound_plate` |
-| Cuirasse du Grippe-sou | Armure | rare | Exclusif aux contrats. Convertit vos runes portees en Armure : +3 par tranche de 3 000 runes portees, jusqu'a 25 tranches (+75 Armure max). | `miser_plate` |
-| Cuirasse pestilentielle | Armure | rare | +80 Armure (+5 / Niv). Manier la peste a un prix : -12 Résistance Poison. | `plague_hide_armor` |
-| Ecaille de dragon ancien | Armure | relique | Plus dure que tout ce qui a été forgé depuis. +68 Armure (+6 / Niv), +7 Résistance Gel et +7 Résistance Folie (+1 chacune / Niv). La foudre rebondit sur l'écaille : 5% de l'Armure convertis en Dégâts de zone. | `ancient_dragon_scale` |
-| Harnois des arènes gelées | Armure | rare | +65 Armure (+5 / Niv). +8% de Vigueur de base (+1% / Niv). | `arena_colossus_plate` |
-| Harnois du Serment | Armure | rare | Exclusif aux contrats. +62 Armure. Convertit 29% de votre Armure en Force. | `oathbound_plate` |
-| Heaume du Tout-Savant | Armure | relique | Cent yeux, aucun sommeil. +63 Armure (+5 / Niv), +17% d'Intelligence de base (+2,5% / Niv), +9 Résistance Folie (+1 / Niv). Convertit 15% de son Intelligence effective en Dégâts de zone supplémentaires. | `all_knowing_helm` |
-| Maille d'ecailles serpentines | Armure | rare | Écailles vivantes, tièdes au toucher. +37 Armure (+3 / Niv), +4 Résistance Poison (+1 tous les 2 / Niv). Si votre cible brûle déjà, attise le feu : +1 tour (+1 tous les 5 Niv). | `serpent_scale_mail` |
-| Manteau de Cristal | Armure | rare | Dextérité +15%. La finesse ignore l'armure : +1 Pénétration Fixe par tranche de 10 Dex de base. (+1 / Niv) | `snail_slime_mantle` |
-| Manteau de l'Archiviste | Armure | rare | Exclusif aux contrats. Intelligence +15%. Degats de zone +84 et +18 Armure. | `archivists_mantle` |
-| Manteau de nuit | Armure | legendaire | Taillee pour la nuit : +38 Armure (+3 / Niv), +9% de Dextérité de base (+1% / Niv) et resistance au Gel. Chaque tranche de 20 Dextérité de base ajoute 1% de Chance de Critique : on frappe depuis l'ombre. | `night_cloak` |
-| Manteau du verdict | Armure | rare | Armure +40. Votre silhouette gagne en précision létale. | `altus_exec_cloak` |
-| Mantel de la bete noire | Armure | relique | Ce que Maliketh portait avant de cesser de parler. +60 Armure (+5 / Niv), +11% de Dextérité de base (+1,5% / Niv). Convertit 15% de votre Dextérité de base en Pénétration fixe d'armure. | `black_beast_mantle` |
-| Masque de Larme d'Argent | Armure | legendaire | Tier 5. FORCE +15%. Mimétisme de Force : Vous gagnez +1% (+0.4% / Niveau) de Force pour chaque tranche de 5 points de Dextérité de base. | `silver_tear_mask` |
-| Masque de Soldat Marionnette | Armure | rare | Dextérité +5% (+1% / Niv). Vos mouvements erratiques augmentent votre esquive de 5%. | `marionette_mask` |
-| Peau draconique calcinée | Armure | rare | +49 Armure (+4 / Niv). +2 Résistance Gel (+1 tous les 3 / Niv). | `gelmir_dragon_hide` |
-| Plastron de Carapace de Homard | Armure | rare | Vigueur +15% (+3% / Niv). Réduit de 1 les charges de Poison au début de votre tour. | `lobster_shell_plate` |
-| Plastron de la Sentinelle | Armure | rare | Armure +30 (+5 / Niv). Vigueur +10%. Réduit la durée de TOUS les statuts négatifs de 1 tour. | `golden_sentinel_armor` |
-| Plastron de Mercure | Armure | legendaire | Tier 5. +20 d'Armure (+1 / Niv). Une armure qui durcit au fur et à mesure que tu reçois des coups, augmentant ton Armure pendant le combat de 1 (+0.2 / Niv). | `mercury_breastplate` |
-| Plastron du briseur | Armure | rare | Taillé pour porter un marteau plus lourd que soi. +49 Armure (+4 / Niv), +6% de Force de base (+1% / Niv). Convertit 15% de votre Force de base en Armure supplémentaire. | `giant_crusher_plate` |
-| Plastron du souvenir d'Elden | Armure | relique | Le dernier morceau d'armure de l'Entre-Terre. +74 Armure (+6 / Niv), +18% de Vigueur de base (+2,5% / Niv). Convertit 10% de sa Vigueur de base en Intelligence, dans le meme esprit que le Sceau de l'Ordre d'Or. | `elden_remembrance_plate` |
-| Plates scellees | Armure | rare | Rivetée de sceaux dorés, lourde et muette. +46 Armure (+4 / Niv), +5 Résistance Folie (+1 tous les 2 / Niv). Sous 30% de vos PV, les rivets cedent : +50% de votre Vigueur convertie en Armure. | `sealed_plate` |
-| Robe d'Érudit de Raya Lucaria | Armure | rare | Intelligence +10% (+1% /Niv) et Vigueur +10% (+1% /Niv). Réduit les dégâts de Poison et de Brûlure. | `raya_lucaria_robe` |
-| Robe de Soie d'Ainsel | Armure | rare | Dex +10%, Armure +18 (+3 / niv). Si vous avez plus de 30 Int de base, gagne 10% d'esquive supplémentaire. | `ainsel_silk_robe` |
-| Robe du fossoyeur | Armure | relique | +40 Armure (+3 / Niv), +15 Résistance Putréfaction (+1 / Niv). Vos tics de Poison infligés vous rendent 10% de plus en PV (+1% / Niv). | `gravewarden_cloak` |
-| Robe du Sage de Caélid | Armure | rare | Intelligence +20%. Réduit votre Vigueur de 15%. Convertit 52% de votre Intelligence en Dégâts de zone (+2% / Niv). | `sage_caelid_robe` |
-| Spallieres ombragees | Armure | rare | Vernies contre la brume du Château. +33 Armure (+3 / Niv), +5 Résistance Poison (+1 tous les 2 / Niv). 22% (+1% / Niv) de chance, en encaissant un coup, de laisser repousser vos Épines pour 2 tours. | `shaded_pauldron` |
-| Suaire du Bref Pestilent | Armure | rare | Exclusif aux contrats. +25 Armure. +13 a toutes les resistances : porter la peste demande d'y survivre. | `plague_writ_shroud` |
-| Tenue du Rabatteur | Armure | rare | Exclusif aux contrats. Dexterite +15%. Esquive +10% et +12 Armure. | `quarry_stalkers_garb` |
-| Veste de l'Alchimiste | Armure | rare | Requiert 20 Intelligence de base. Ajoute 15% (+2% / Niveau) de votre Int de base à votre Vigueur. Vos sorts se divisent : 30% de l'Int de base devient des Dégâts de zone. | `alchimist_suit` |
-| Veste en Cuir | Armure | commun | Augmente l'armure de 15. (+1 par Niv) | `leather_vest` |
-| Voile des Endeuilles | Armure | rare | Exclusif aux contrats. +57 Armure. Veille : la premiere fois que vous tombez sous 30% de vos PV dans un combat, vous etes soigne de 29% de vos PV maximum. | `mourners_veil` |
-| Voile du revenant noir | Armure | legendaire | +33 Armure (+3 / Niv). +3 Résistance Putréfaction et +2 Résistance Folie (+1 chacune tous les 2 / Niv). | `azula_black_veil` |

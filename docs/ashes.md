@@ -1,201 +1,42 @@
+---
+pageClass: page-large
+---
+
 # Cendres de guerre
+
+<!-- Page générée par `npm run sync` : corrigez la donnée dans le jeu, pas ici. -->
 
 > **28 cendres** dans la version actuelle.
 
-Une seule cendre peut être équipée. Ses charges sont limitées par expédition, puis peuvent être augmentées par la renaissance.
-
-### Soin du Sans-Éclat
-
-Restaure 5PV par niveau (max : 250 PV). +1 utilisation si vous avez battu un troll
-
-- Charges de base : **1**
-- ID : `beginer_tarnished_heal`
-
-### Piétinement Tempétueux
-
-Augmente vos dégats légèrement et étourdit l'ennemi au prochain coup.
-
-- Charges de base : **2**
-- ID : `storm_stomp`
-
-### Entaille Sanglante
-
-Sacrifie 5% de vos PV actuels pour infliger d'énormes dégâts (x2.5) et 3 saignements.
-
-- Charges de base : **3**
-- ID : `bloody_slash`
-
-### Rempart Inébranlable
-
-Vous procure 25 d'armure pour le combat.(cumulable)
-
-- Charges de base : **4**
-- ID : `great_shield`
-
-### Frimas (Piétinement de Givre)
-
-Frappe le sol pour créer un cône de glace. Inflige des dégâts de zone (x1.5) et applique 5 charges de Gelure.
-
-- Charges de base : **3**
-- ID : `hoarfrost_stomp`
-
-### Cri des Astres
-
-Vous invoquez la gravité. Si l'ennemi principal a un effet de statut il subit 30% de dégâts supplémentaires
-
-- Charges de base : **4**
-- ID : `starcaller_cry`
-
-### Pas de l'Executeur
-
-Convertit le prochain coup en execution precise : degats critiques accrus et saignement.
-
-- Charges de base : **3**
-- ID : `executioners_step`
-
-### Hurlement de Tempete draconique
-
-Canalise Gelmir. Degats de zone renforces et brulure appliquee au prochain impact.
-
-- Charges de base : **3**
-- ID : `dragonstorm_howl`
-
-### Litanie du Voile putride
-
-Applique la putrefaction au prochain coup et renforce legerement votre penetration.
-
-- Charges de base : **3**
-- ID : `rotveil_litany`
-
-### Rugissement du Colosse
-
-Vous ancre dans le sol. Le prochain coup gagne puissance et votre armure augmente un instant.
-
-- Charges de base : **2**
-- ID : `colossus_roar`
-
-### Fracture Astrale
-
-Convertit l'intelligence en degats de zone et stun legerement l'ennemi principal.
-
-- Charges de base : **3**
-- ID : `astral_shatter`
-
-### Voeu du Garderacine
-
-Serment defensif. Releve votre armure et vous soigne legerement au passage.
-
-- Charges de base : **3**
-- ID : `rootward_vow`
-
-### Glas affolant
-
-Retourne la Folie contre l'ennemi : 6 cumuls d'un coup, soit presque le seuil de declenchement.
-
-- Charges de base : **3**
-- ID : `madding_toll`
-
-### Riposte de la Ronce
-
-Convertit votre armure en degats : un coup egal a 150% de votre armure effective.
-
-- Charges de base : **2**
-- ID : `briar_riposte`
-
-### Eruption de magma
-
-Frappe tout le groupe. Degats de zone egaux a 80% de votre Intelligence, plus la Brulure.
-
-- Charges de base : **3**
-- ID : `magma_eruption`
-
-### Pot de sommeil
-
-Endort la cible pour 2 tours. Le sommeil se brise au premier coup : a jouer pour souffler, pas pour enchainer.
-
-- Charges de base : **2**
-- ID : `sleep_pot`
-
-### Entaille destinee
-
-Applique 6 cumuls de Fleau mortel. A douze, la cible perd un quart de sa vie maximale.
-
-- Charges de base : **2**
-- ID : `destined_cut`
-
-### Voeu dore
-
-Le serment de l'Ordre : +40% de degats sur votre prochaine attaque, et 60 d'armure regagnee.
-
-- Charges de base : **3**
-- ID : `golden_vow`
-
-### Decret de l'Ordre
-
-Le prochain coup ignore l'armure adverse. Plus la cible est blindee, plus le decret pese.
-
-- Charges de base : **2**
-- ID : `order_decree`
-
-### Sceau de Mort
-
-Scelle les soins de la cible pendant 4 tours : regeneration, drain et absorption ne lui rendent plus rien.
-
-- Charges de base : **2**
-- ID : `death_seal`
-
-### Echo brise
-
-Brise les echos : degats de zone egaux a 15% des PV restants de la cible principale.
-
-- Charges de base : **2**
-- ID : `broken_echo`
-
-### Larme de Miquella
-
-Efface toutes vos afflictions et rend 35% de vos PV maximum.
-
-- Charges de base : **1**
-- ID : `miquella_tear`
-
-### Serment cendreux
-
-Convertit votre rang de Ferveur en puissance : +25% de degats par rang, jusqu'a x3,5.
-
-- Charges de base : **2**
-- ID : `ashen_oath`
-
-### Rugissement bestial
-
-Change votre masse en menace : degats de zone egaux a 6% de vos PV maximum, et l'ennemi saigne.
-
-- Charges de base : **3**
-- ID : `beast_roar`
-
-### Danse des lames
-
-Deux attaques supplementaires au prochain tour, et le saignement pour les accompagner.
-
-- Charges de base : **2**
-- ID : `blade_dance`
-
-### Comete d'Azur
-
-Un rayon continu sur une seule cible : degats doubles, plus 1% par point d'Intelligence, jusqu'a x6.
-
-- Charges de base : **1**
-- ID : `comet_azur`
-
-### Dard d'Elphael
-
-Putrefaction et saignement d'un seul geste, six cumuls chacun.
-
-- Charges de base : **2**
-- ID : `elphael_sting`
-
-### Vase des Geants
-
-Vous scelle dans la ceramique : armure augmentee de 40% de votre Vigueur pour le combat, et les ronces vous protegent.
-
-- Charges de base : **2**
-- ID : `jar_vessel`
+Une seule cendre peut être équipée. C’est, avec le repli, la seule décision prise *pendant* le combat. Ses charges sont limitées par expédition ; le nœud **Grâce persistante** de la [renaissance](./rebirth) en ajoute.
+
+<div class="grille-cartes">
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/beginer_tarnished_heal.png" alt="Soin du Sans-Éclat" title="Soin du Sans-Éclat" loading="lazy"></span><div><h3 id="soin-du-sans-eclat">Soin du Sans-Éclat</h3><span class="chip">Charges : 1</span> <span class="chip">Eau</span></div></div><p>Restaure 60 PV (60 + 5 par niveau, max 250). +1 utilisation si vous avez battu un troll</p><p class="discret">Cendre de départ</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/storm_stomp.png" alt="Piétinement Tempétueux" title="Piétinement Tempétueux" loading="lazy"></span><div><h3 id="pietinement-tempetueux">Piétinement Tempétueux</h3><span class="chip">Charges : 2</span> <span class="chip">Vent</span></div></div><p>Augmente vos dégats légèrement et étourdit l'ennemi au prochain coup.</p><p class="discret">Chevalier Banni (3 %)</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/bloody_slash.png" alt="Entaille Sanglante" title="Entaille Sanglante" loading="lazy"></span><div><h3 id="entaille-sanglante">Entaille Sanglante</h3><span class="chip">Charges : 3</span> <span class="chip">Terre</span></div></div><p>Sacrifie 5% de vos PV actuels pour infliger d'énormes dégâts (x2.5) et 3 saignements.</p><p class="discret">Sanglier Runique (2 %) · Chasseur de Clochettes (3 %)</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/great_shield.png" alt="Rempart Inébranlable" title="Rempart Inébranlable" loading="lazy"></span><div><h3 id="rempart-inebranlable">Rempart Inébranlable</h3><span class="chip">Charges : 4</span> <span class="chip">Terre</span></div></div><p>Vous procure 25 d'armure pour le combat.(cumulable)</p><p class="discret">Cavalier de la Nuit (3 %)</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/hoarfrost_stomp.png" alt="Frimas (Piétinement de Givre)" title="Frimas (Piétinement de Givre)" loading="lazy"></span><div><h3 id="frimas-pietinement-de-givre">Frimas (Piétinement de Givre)</h3><span class="chip">Charges : 3</span> <span class="chip">Givre</span></div></div><p>Frappe le sol pour créer un cône de glace. Inflige des dégâts de zone (x1.5) et applique 5 charges de Gelure.</p><p class="discret">Homard Géant (7 %)</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/starcaller_cry.png" alt="Cri des Astres" title="Cri des Astres" loading="lazy"></span><div><h3 id="cri-des-astres">Cri des Astres</h3><span class="chip">Charges : 4</span> <span class="chip">Foudre</span></div></div><p>Vous invoquez la gravité. Si l'ennemi principal à un effet de statut il subit 30% de dégâts supplémentaires</p><p class="discret">Paladin Ailé (25 %)</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/executioners_step.png" alt="Pas de l'Exécuteur" title="Pas de l'Exécuteur" loading="lazy"></span><div><h3 id="pas-de-l-executeur">Pas de l'Exécuteur</h3><span class="chip">Charges : 3</span> <span class="chip">Vent</span></div></div><p>Convertit le prochain coup en exécution précise : dégâts critiques accrus et saignement.</p><p class="discret">Événements et progression</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/dragonstorm_howl.png" alt="Hurlement de Tempête draconique" title="Hurlement de Tempête draconique" loading="lazy"></span><div><h3 id="hurlement-de-tempete-draconique">Hurlement de Tempête draconique</h3><span class="chip">Charges : 3</span> <span class="chip">Foudre</span></div></div><p>Canalise Gelmir. Dégâts de zone renforces et brûlure appliquée au prochain impact.</p><p class="discret">Inquisiteur du serpent (35 %)</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/rotveil_litany.png" alt="Litanie du Voile putride" title="Litanie du Voile putride" loading="lazy"></span><div><h3 id="litanie-du-voile-putride">Litanie du Voile putride</h3><span class="chip">Charges : 3</span> <span class="chip">Terre</span></div></div><p>Applique la putréfaction au prochain coup et renforce légèrement votre pénétration.</p><p class="discret">Prêtre noir de Farum (38 %)</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/colossus_roar.png" alt="Rugissement du Colosse" title="Rugissement du Colosse" loading="lazy"></span><div><h3 id="rugissement-du-colosse">Rugissement du Colosse</h3><span class="chip">Charges : 2</span> <span class="chip">Terre</span></div></div><p>Vous ancre dans le sol. Le prochain coup gagne puissance et votre armure augmente un instant.</p><p class="discret">Colosse du blanc néant (34 %)</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/astral_shatter.png" alt="Fracture Astrale" title="Fracture Astrale" loading="lazy"></span><div><h3 id="fracture-astrale">Fracture Astrale</h3><span class="chip">Charges : 3</span> <span class="chip">Givre</span></div></div><p>Convertit l'intelligence en dégâts de zone et stun légèrement l'ennemi principal.</p><p class="discret">Événements et progression</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/rootward_vow.png" alt="Voeu du Garderacine" title="Voeu du Garderacine" loading="lazy"></span><div><h3 id="voeu-du-garderacine">Voeu du Garderacine</h3><span class="chip">Charges : 3</span> <span class="chip">Eau</span></div></div><p>Serment défensif. Relève votre armure et vous soigne légèrement au passage.</p><p class="discret">Événements et progression</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/madding_toll.png" alt="Glas affolant" title="Glas affolant" loading="lazy"></span><div><h3 id="glas-affolant">Glas affolant</h3><span class="chip">Charges : 3</span></div></div><p>Retourne la Folie contre l'ennemi : 6 cumuls d'un coup, soit presque le seuil de déclenchement.</p><p class="discret">Événements et progression</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/briar_riposte.png" alt="Riposte de la Ronce" title="Riposte de la Ronce" loading="lazy"></span><div><h3 id="riposte-de-la-ronce">Riposte de la Ronce</h3><span class="chip">Charges : 2</span></div></div><p>Convertit votre armure en dégâts : un coup égal à 150% de votre armure effective.</p><p class="discret">Événements et progression</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/magma_eruption.png" alt="Éruption de magma" title="Éruption de magma" loading="lazy"></span><div><h3 id="eruption-de-magma">Éruption de magma</h3><span class="chip">Charges : 3</span></div></div><p>Frappe tout le groupe. Dégâts de zone égaux à 80% de votre Intelligence, plus la Brûlure.</p><p class="discret">Événements et progression</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/sleep_pot.png" alt="Pot de sommeil" title="Pot de sommeil" loading="lazy"></span><div><h3 id="pot-de-sommeil">Pot de sommeil</h3><span class="chip">Charges : 2</span></div></div><p>Endort la cible pour 2 tours. Le sommeil se brise au premier coup : à jouer pour souffler, pas pour enchaîner.</p><p class="discret">Événements et progression</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/destined_cut.png" alt="Entaille destinée" title="Entaille destinée" loading="lazy"></span><div><h3 id="entaille-destinee">Entaille destinée</h3><span class="chip">Charges : 2</span></div></div><p>Applique 6 cumuls de Fléau mortel. À douze, la cible perd un quart de sa vie maximale.</p><p class="discret">Événements et progression</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/golden_vow.png" alt="Voeu doré" title="Voeu doré" loading="lazy"></span><div><h3 id="voeu-dore">Voeu doré</h3><span class="chip">Charges : 3</span></div></div><p>Le serment de l'Ordre : +40% de dégâts sur votre prochaine attaque, et 60 d'armure regagnée.</p><p class="discret">Événements et progression</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/order_decree.png" alt="Décret de l'Ordre" title="Décret de l'Ordre" loading="lazy"></span><div><h3 id="decret-de-l-ordre">Décret de l'Ordre</h3><span class="chip">Charges : 2</span></div></div><p>Le prochain coup ignore l'armure adverse. Plus la cible est blindée, plus le décret pèse.</p><p class="discret">Événements et progression</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/death_seal.png" alt="Sceau de Mort" title="Sceau de Mort" loading="lazy"></span><div><h3 id="sceau-de-mort">Sceau de Mort</h3><span class="chip">Charges : 2</span></div></div><p>Scelle les soins de la cible pendant 4 tours : régénération, drain et absorption ne lui rendent plus rien.</p><p class="discret">Événements et progression</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/broken_echo.png" alt="Écho brise" title="Écho brise" loading="lazy"></span><div><h3 id="echo-brise">Écho brise</h3><span class="chip">Charges : 2</span></div></div><p>Brise les échos : dégâts de zone égaux à 15% des PV restants de la cible principale.</p><p class="discret">Événements et progression</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/miquella_tear.png" alt="Larme de Miquella" title="Larme de Miquella" loading="lazy"></span><div><h3 id="larme-de-miquella">Larme de Miquella</h3><span class="chip">Charges : 1</span></div></div><p>Efface toutes vos afflictions et rend 35% de vos PV maximum.</p><p class="discret">Événements et progression</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/ashen_oath.png" alt="Serment cendreux" title="Serment cendreux" loading="lazy"></span><div><h3 id="serment-cendreux">Serment cendreux</h3><span class="chip">Charges : 2</span></div></div><p>Convertit votre rang de Ferveur en puissance : +25% de dégâts par rang, jusqu'à x3,5.</p><p class="discret">Événements et progression</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/beast_roar.png" alt="Rugissement bestial" title="Rugissement bestial" loading="lazy"></span><div><h3 id="rugissement-bestial">Rugissement bestial</h3><span class="chip">Charges : 3</span></div></div><p>Change votre masse en menace : dégâts de zone égaux à 6% de vos PV maximum, et l'ennemi saigne.</p><p class="discret">Événements et progression</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/blade_dance.png" alt="Danse des lames" title="Danse des lames" loading="lazy"></span><div><h3 id="danse-des-lames">Danse des lames</h3><span class="chip">Charges : 2</span></div></div><p>Deux attaques supplémentaires au prochain tour, et le saignement pour les accompagner.</p><p class="discret">Événements et progression</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/comet_azur.png" alt="Comète d'Azur" title="Comète d'Azur" loading="lazy"></span><div><h3 id="comete-d-azur">Comète d'Azur</h3><span class="chip">Charges : 1</span></div></div><p>Un rayon continu sur une seule cible : dégâts doubles, plus 1% par point d'Intelligence, jusqu'à x6.</p><p class="discret">Événements et progression</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/elphael_sting.png" alt="Dard d'Elphael" title="Dard d'Elphael" loading="lazy"></span><div><h3 id="dard-d-elphael">Dard d'Elphael</h3><span class="chip">Charges : 2</span></div></div><p>Putréfaction et saignement d'un seul geste, six cumuls chacun.</p><p class="discret">Événements et progression</p></div>
+<div class="carte"><div class="carte-tete"><span class="cadre rar-rare"><img class="gi gi-item" src="/game/ashes/jar_vessel.png" alt="Vase des Géants" title="Vase des Géants" loading="lazy"></span><div><h3 id="vase-des-geants">Vase des Géants</h3><span class="chip">Charges : 2</span></div></div><p>Vous scelle dans la céramique : armure augmentée de 40% de votre Vigueur pour le combat, et les ronces vous protègent.</p><p class="discret">Événements et progression</p></div>
+</div>

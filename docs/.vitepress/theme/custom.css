@@ -1,4 +1,428 @@
-:root{--vp-c-bg:#100e0d;--vp-c-bg-alt:#171310;--vp-c-bg-elv:#201a15;--vp-c-bg-soft:#1b1713;--vp-c-brand-1:#d1b26d;--vp-c-brand-2:#b9954e;--vp-c-brand-3:#8b6c35;--vp-c-text-1:#eee5d4;--vp-c-text-2:#bdb09c;--vp-c-divider:rgba(209,178,109,.22);--vp-font-family-base:Georgia,"Times New Roman",serif;--vp-font-family-mono:"Cascadia Code",Consolas,monospace}
-body{background-image:radial-gradient(circle at 70% -20%,rgba(160,112,43,.16),transparent 38%),linear-gradient(#100e0d,#0b0a09)}
-.vp-doc img{image-rendering:pixelated;border-radius:8px;border:1px solid rgba(209,178,109,.2);background:#0b0a09}.atlas-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}.atlas-grid img{width:100%;max-height:240px;object-fit:contain}@media(max-width:640px){.atlas-grid{grid-template-columns:1fr}}
-.VPNavBar{background:rgba(16,14,13,.82)!important;backdrop-filter:blur(12px);border-bottom-color:rgba(209,178,109,.18)!important}.VPSidebar{background:rgba(16,14,13,.88)!important}.VPHomeHero .name{color:#d1b26d!important;text-shadow:0 0 28px rgba(209,178,109,.24)}.VPHomeHero .tagline{max-width:620px}.VPFeature{border:1px solid rgba(209,178,109,.16)!important;background:linear-gradient(145deg,rgba(38,31,24,.82),rgba(20,17,14,.78))!important}.VPFeature:hover{border-color:rgba(209,178,109,.42)!important;transform:translateY(-2px);transition:.2s ease}.vp-doc h1,.vp-doc h2{letter-spacing:.015em}.vp-doc h2{border-top:1px solid rgba(209,178,109,.16);padding-top:1.2em;border-bottom:0}.vp-doc table{display:table;width:100%;font-size:.9rem}.vp-doc tr:nth-child(2n){background:rgba(209,178,109,.035)}.vp-doc th{color:#d8bd81}.vp-doc blockquote{border-left-color:#b9954e;background:rgba(185,149,78,.07);padding:.8rem 1rem}@media(max-width:760px){.vp-doc table{display:block;overflow-x:auto;white-space:nowrap}}
+:root {
+  --vp-c-bg: #100e0d;
+  --vp-c-bg-alt: #171310;
+  --vp-c-bg-elv: #201a15;
+  --vp-c-bg-soft: #1b1713;
+  --vp-c-brand-1: #d1b26d;
+  --vp-c-brand-2: #b9954e;
+  --vp-c-brand-3: #8b6c35;
+  --vp-c-text-1: #eee5d4;
+  --vp-c-text-2: #bdb09c;
+  --vp-c-divider: rgba(209, 178, 109, 0.22);
+  --vp-font-family-base: Georgia, "Times New Roman", serif;
+  --vp-font-family-mono: "Cascadia Code", Consolas, monospace;
+  --vp-home-hero-image-background-image: radial-gradient(circle, rgba(209, 178, 109, 0.35), transparent 65%);
+  --vp-home-hero-image-filter: blur(56px);
+
+  /* Raretés : mêmes teintes que le jeu, une variable par palier. */
+  --rar-commun: #8f8778;
+  --rar-rare: #4f8fd6;
+  --rar-legendaire: #d8a23a;
+  --rar-relique: #c0504a;
+  --trait: rgba(209, 178, 109, 0.2);
+}
+
+body {
+  background-image: radial-gradient(circle at 70% -20%, rgba(160, 112, 43, 0.16), transparent 38%),
+    linear-gradient(#100e0d, #0b0a09);
+}
+
+/* ---------- Habillage général ---------- */
+
+.VPNavBar {
+  background: rgba(16, 14, 13, 0.82) !important;
+  backdrop-filter: blur(12px);
+  border-bottom-color: rgba(209, 178, 109, 0.18) !important;
+}
+.VPSidebar {
+  background: rgba(16, 14, 13, 0.88) !important;
+}
+.VPNavBarTitle .logo {
+  height: 28px;
+  border-radius: 6px;
+}
+.VPHomeHero .name {
+  color: #d1b26d !important;
+  text-shadow: 0 0 28px rgba(209, 178, 109, 0.24);
+}
+.VPHomeHero .tagline {
+  max-width: 620px;
+}
+.VPHomeHero .VPImage {
+  border-radius: 14px;
+  border: 1px solid rgba(209, 178, 109, 0.35);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+}
+.VPFeature {
+  border: 1px solid rgba(209, 178, 109, 0.16) !important;
+  background: linear-gradient(145deg, rgba(38, 31, 24, 0.82), rgba(20, 17, 14, 0.78)) !important;
+  transition: 0.2s ease;
+}
+.VPFeature:hover {
+  border-color: rgba(209, 178, 109, 0.42) !important;
+  transform: translateY(-2px);
+}
+.VPFeature .VPImage {
+  image-rendering: pixelated;
+  width: 40px;
+  height: 40px;
+}
+
+.vp-doc h1,
+.vp-doc h2 {
+  letter-spacing: 0.015em;
+}
+.vp-doc h2 {
+  border-top: 1px solid rgba(209, 178, 109, 0.16);
+  padding-top: 1.2em;
+  border-bottom: 0;
+}
+.vp-doc table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  font-size: 0.88rem;
+}
+.vp-doc tr:nth-child(2n) {
+  background: rgba(209, 178, 109, 0.035);
+}
+.vp-doc th {
+  color: #d8bd81;
+  white-space: nowrap;
+}
+.vp-doc td {
+  vertical-align: middle;
+}
+.vp-doc blockquote {
+  border-left-color: #b9954e;
+  background: rgba(185, 149, 78, 0.07);
+  padding: 0.8rem 1rem;
+}
+
+/* Pages de catalogue : le contenu prend la largeur disponible. */
+.page-large .VPDoc .container,
+.page-large .VPDoc .content-container {
+  max-width: none !important;
+}
+.page-large .VPDoc .content {
+  max-width: 1500px;
+}
+
+.discret {
+  color: var(--vp-c-text-2);
+  font-size: 0.85em;
+}
+
+/* ---------- Icônes du jeu ---------- */
+
+/* Le pixel art ne se lisse jamais ; les illustrations, si. */
+.vp-doc img.gi {
+  image-rendering: pixelated;
+  display: inline-block;
+  max-width: none;
+}
+.gi-item {
+  width: 48px;
+  height: 48px;
+}
+.gi-item--petit {
+  width: 32px;
+  height: 32px;
+}
+.gi-inline {
+  width: 20px;
+  height: 20px;
+  vertical-align: -4px;
+  margin-right: 4px;
+}
+.gi-mon {
+  width: 64px;
+  height: 64px;
+}
+.gi-boss {
+  width: 96px;
+  height: 96px;
+}
+.gi-mini {
+  width: 28px;
+  height: 28px;
+  vertical-align: -8px;
+  margin-right: 2px;
+}
+.gi-heros {
+  width: 128px;
+  height: 128px;
+}
+
+/* Le cadre porte la rareté ; l'image, elle, n'a ni marge ni fond. */
+.cadre {
+  --rar: var(--rar-commun);
+  display: inline-flex;
+  padding: 5px;
+  border: 1px solid color-mix(in srgb, var(--rar) 70%, transparent);
+  border-radius: 8px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--rar) 28%, transparent), rgba(11, 10, 9, 0.9) 75%);
+}
+.chip {
+  --rar: var(--vp-c-text-2);
+  display: inline-block;
+  padding: 0 8px;
+  border: 1px solid color-mix(in srgb, var(--rar) 55%, transparent);
+  border-radius: 999px;
+  color: var(--rar);
+  font-size: 0.74rem;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.rar-commun {
+  --rar: var(--rar-commun);
+}
+.rar-rare {
+  --rar: var(--rar-rare);
+}
+.rar-legendaire {
+  --rar: var(--rar-legendaire);
+}
+.rar-relique {
+  --rar: var(--rar-relique);
+}
+
+.statut,
+.objet-ligne {
+  white-space: nowrap;
+}
+.requis {
+  font-size: 0.8rem;
+  color: #d9a441;
+}
+.set-lien {
+  font-size: 0.8rem;
+}
+
+/* Créature et son emblème de faction. */
+.mon {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+.mon .gi-emblem {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  width: 20px;
+  height: 20px;
+}
+.mon.is-boss .gi {
+  filter: drop-shadow(0 0 10px rgba(216, 162, 58, 0.35));
+}
+
+.bande-icones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: flex-end;
+  margin: 16px 0;
+}
+.bande-icones figure {
+  margin: 0;
+  text-align: center;
+}
+.bande-icones figcaption {
+  font-size: 0.72rem;
+  color: var(--vp-c-text-2);
+}
+.set-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0 4px;
+}
+
+/* ---------- Cartes ---------- */
+
+.grille-cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.carte {
+  padding: 14px 16px;
+  border: 1px solid var(--trait);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(38, 31, 24, 0.7), rgba(20, 17, 14, 0.7));
+}
+.carte h3,
+.zone h3 {
+  margin: 0 0 4px;
+  padding: 0;
+  border: 0;
+  font-size: 1.05rem;
+}
+.carte p,
+.zone p {
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.carte-tete {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.grille-heros {
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+}
+.carte-heros {
+  text-align: center;
+}
+
+/* ---------- Zones ---------- */
+
+.grille-zones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  margin: 16px 0 8px;
+}
+.zone {
+  overflow: hidden;
+  border: 1px solid var(--trait);
+  border-radius: 10px;
+  background: rgba(20, 17, 14, 0.75);
+}
+.zone-bandeau {
+  position: relative;
+  aspect-ratio: 8 / 3;
+  overflow: hidden;
+  line-height: 0;
+}
+.vp-doc .zone-fond {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+.zone-bandeau .mon {
+  position: absolute;
+  right: 8%;
+  bottom: 6%;
+  transform: scaleX(-1);
+}
+.zone-bandeau .mon .gi-emblem {
+  display: none;
+}
+.vp-doc img.gi-zone-boss {
+  height: 84px;
+  width: auto;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.8));
+}
+.zone-niveau {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(11, 10, 9, 0.78);
+  color: #e8d5a2;
+  font: 600 0.78rem/1.5 var(--vp-font-family-mono);
+}
+.zone-corps {
+  padding: 12px 14px 14px;
+}
+.zone-puces {
+  line-height: 2;
+}
+.zone .trait {
+  padding: 6px 10px;
+  border-left: 2px solid var(--rar-relique);
+  background: rgba(192, 80, 74, 0.08);
+}
+.zone-butin {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+/* ---------- Scènes ---------- */
+
+.grille-scenes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.grille-scenes--3 {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.scene {
+  margin: 0;
+}
+.scene img {
+  width: 100%;
+  border: 1px solid var(--trait);
+  border-radius: 10px;
+}
+.scene-pixel img {
+  image-rendering: pixelated;
+}
+.scene figcaption {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: var(--vp-c-text-2);
+}
+
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+.chiffres div {
+  padding: 14px 8px;
+  border: 1px solid var(--trait);
+  border-radius: 10px;
+  text-align: center;
+  background: rgba(38, 31, 24, 0.5);
+}
+.chiffres strong {
+  display: block;
+  color: var(--vp-c-brand-1);
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+.chiffres span {
+  font-size: 0.8rem;
+  color: var(--vp-c-text-2);
+}
+
+/* ---------- Boss ---------- */
+
+.grille-boss {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+.carte-boss h4 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.carte-boss .carte-tete p {
+  margin: 2px 0 0;
+}
+.chiffres-ligne {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.8rem !important;
+}
+.chiffres-ligne b {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+td .zone-butin {
+  margin: 0;
+  flex-wrap: nowrap;
+}

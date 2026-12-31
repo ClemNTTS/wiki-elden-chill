@@ -3,10 +3,10 @@ layout: home
 hero:
   name: Elden Chill
   text: Le grimoire du Sans-Éclat
-  tagline: Guide complet de l’incremental RPG — campagne, builds, afflictions et renaissance, synchronisés avec la version 2.5.0.
+  tagline: Campagne, builds, bestiaire, afflictions et renaissance — catalogues et visuels tirés directement du jeu.
   image:
-    src: /game/camp-preview.png
-    alt: Camp nocturne d’Elden Chill
+    src: /game/scenes/camp-aube.webp
+    alt: Le camp d’Elden Chill à l’aube
   actions:
     - theme: brand
       text: Bien commencer
@@ -14,24 +14,39 @@ hero:
     - theme: alt
       text: Explorer l’atlas
       link: /biomes
+    - theme: alt
+      text: Jouer
+      link: https://elden-chill.fr
 features:
-  - icon: ⚔️
+  - icon: { src: /game/stats/strength.png, width: 40, height: 40 }
     title: Construire un build
     details: Trois objets, une cendre, quatre statistiques et des synergies qui comptent davantage que le niveau brut.
     link: /items
-  - icon: 🗺️
+  - icon: { src: /game/emblems/crown.png, width: 40, height: 40 }
     title: Choisir sa route
-    details: Une campagne ramifiée en dix chapitres, avec détours, zones secrètes et niveaux conseillés.
+    details: Une campagne ramifiée en dix chapitres, avec détours, zones à trait et niveaux mesurés.
     link: /biomes
-  - icon: 🔥
+  - icon: { src: /game/status/burn.png, width: 40, height: 40 }
+    title: Lire le combat
+    details: Pronostic, afflictions, phases de boss — tout ce qui décide du repli ou de la cendre.
+    link: /combat
+  - icon: { src: /game/emblems/claw.png, width: 40, height: 40 }
+    title: Connaître l’ennemi
+    details: Chaque créature avec sa silhouette, ses chiffres, ses afflictions et son butin.
+    link: /bestiary
+  - icon: { src: /game/status/dew_protection.png, width: 40, height: 40 }
     title: Préparer l’expédition
-    details: Bénédictions, atouts, événements, afflictions et décisions de risque avant chaque départ.
+    details: Bénédictions, atouts, événements et contrats de zone avant chaque départ.
     link: /preparation
-  - icon: ♻️
+  - icon: { src: /game/emblems/star.png, width: 40, height: 40 }
     title: Recommencer plus fort
     details: Renaissance, arbre permanent et quatre épreuves après la campagne.
     link: /rebirth
 ---
+
+<script setup>
+import meta from "./.vitepress/meta.json";
+</script>
 
 ## Le jeu en une minute
 
@@ -39,14 +54,27 @@ features:
 
 La décision centrale reste : **pousser plus loin, ou rentrer sécuriser ses gains ?**
 
-![Le camp d’Elden Chill, dans sa direction artistique actuelle](/game/camp-preview.png)
+<div class="chiffres">
+  <div><strong>{{ meta.zones }}</strong><span>zones</span></div>
+  <div><strong>{{ meta.creatures }}</strong><span>créatures</span></div>
+  <div><strong>{{ meta.boss }}</strong><span>boss</span></div>
+  <div><strong>{{ meta.objets }}</strong><span>objets</span></div>
+  <div><strong>{{ meta.panoplies }}</strong><span>panoplies</span></div>
+  <div><strong>{{ meta.cendres }}</strong><span>cendres</span></div>
+</div>
 
-Ce wiki suit le code local, actuellement en **version 2.5.0**. Ses catalogues sont régénérés depuis les données du jeu pour éviter toute dérive.
+<div class="grille-scenes">
+  <figure class="scene"><img src="/game/art/01-camp-depart.webp" alt="Le camp, point de départ"><figcaption>Le camp : on y revient entre deux expéditions.</figcaption></figure>
+  <figure class="scene"><img src="/game/art/03-boss-gauntlet.webp" alt="Le défilé des boss"><figcaption>La route : chaque boss principal relève le plafond de niveau.</figcaption></figure>
+</div>
+
+Ce wiki suit le jeu en **version {{ meta.version }}** (révision `{{ meta.revision }}`, {{ meta.date }}). Ses catalogues et ses icônes sont régénérés depuis les modules du jeu pour éviter toute dérive.
 
 - [Apprendre la boucle de jeu](./getting-started)
 - [Comprendre les statistiques et le combat](./combat)
-- [Consulter les données synchronisées](./data)
+- [Parcourir la galerie](./art)
+- [Consulter l’état des données](./data)
 
 ::: warning Œuvre de fan
-Elden Chill est une œuvre de fan non commerciale inspirée par l’atmosphère d’Elden Ring, sans affiliation avec FromSoftware.
+Elden Chill est une œuvre de fan non commerciale inspirée par l’atmosphère d’Elden Ring, sans affiliation avec FromSoftware. Aucun fichier du jeu d’origine n’est utilisé.
 :::
